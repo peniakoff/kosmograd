@@ -41,6 +41,30 @@
       "kind": "vehicle",
       "source": "assets/p0_road_carrier",
       "required": ["script.ini", "main.nmf", "material.mtl", "diffuse.dds"]
+    },
+    "p0_heli_plain": {
+      "kind": "vehicle",
+      "source": "assets/p0_heli_plain",
+      "mesh": "generated/p0_rocket/main.obj",
+      "required": ["script.ini", "main.nmf", "material.mtl", "diffuse.dds"]
+    },
+    "p0_heli_canbe": {
+      "kind": "vehicle",
+      "source": "assets/p0_heli_canbe",
+      "mesh": "generated/p0_rocket/main.obj",
+      "required": ["script.ini", "main.nmf", "material.mtl", "diffuse.dds"]
+    },
+    "p0_heli_mustbe": {
+      "kind": "vehicle",
+      "source": "assets/p0_heli_mustbe",
+      "mesh": "generated/p0_rocket/main.obj",
+      "required": ["script.ini", "main.nmf", "material.mtl", "diffuse.dds"]
+    },
+    "p0_launch": {
+      "kind": "building",
+      "source": "assets/p0_launch",
+      "mesh": "generated/p0_pad/model.obj",
+      "required": ["building.ini", "renderconfig.ini", "model.nmf", "material.mtl", "diffuse.dds", "imagegui.png"]
     }
   },
   "spikes": {
@@ -72,7 +96,9 @@
         "primary": {
           "title": "Direct factory-to-rail loading",
           "objects": ["p0_factory", "p0_rocket", "p0_wagon"],
-          "overlays": {"p0_factory": "overlays/S2/p0_factory"},
+          "overlays": {
+            "p0_factory": "overlays/S2/p0_factory"
+          },
           "vanilla_sources": [
             {"path": "buildings_types/production_airplane.ini"},
             {"path": "buildings_types/production_train.ini"},
@@ -103,7 +129,9 @@
         "fallback": {
           "title": "Rail storage to road carrier to cargo airport",
           "objects": ["p0_transfer", "p0_wagon", "p0_road_carrier", "p0_rocket", "p0_pad", "p0_airplane_parking"],
-          "overlays": {"p0_pad": "overlays/S3-fallback/p0_pad"},
+          "overlays": {
+            "p0_pad": "overlays/S3-fallback/p0_pad"
+          },
           "vanilla_sources": [
             {"path": "buildings_types/spaceforvehicles_big.ini"},
             {"path": "vehicles/open_mck/script.ini"},
@@ -118,13 +146,19 @@
         "control": {
           "title": "Vanilla-compatible 110 m takeoff control",
           "objects": ["p0_pad", "p0_rocket"],
-          "vanilla_sources": [{"path": "airplanes/an14/script.ini"}]
+          "vanilla_sources": [
+            {"path": "airplanes/an14/script.ini"}
+          ]
         },
         "primary": {
           "title": "One-metre launch endpoint",
           "objects": ["p0_pad", "p0_rocket"],
-          "overlays": {"p0_rocket": "overlays/S4/p0_rocket"},
-          "vanilla_sources": [{"path": "airplanes/an14/script.ini"}]
+          "overlays": {
+            "p0_rocket": "overlays/S4/p0_rocket"
+          },
+          "vanilla_sources": [
+            {"path": "airplanes/an14/script.ini"}
+          ]
         }
       }
     },
@@ -133,7 +167,9 @@
         "primary": {
           "title": "Pad refuelling and measurable consumption",
           "objects": ["p0_pad", "p0_rocket"],
-          "overlays": {"p0_rocket": "overlays/S4/p0_rocket"},
+          "overlays": {
+            "p0_rocket": "overlays/S4/p0_rocket"
+          },
           "vanilla_sources": [
             {"path": "buildings_types/airport_terminal_cargo.ini"},
             {"path": "airplanes/an14/script.ini"}
@@ -146,13 +182,19 @@
         "control": {
           "title": "Pad without loyalty tokens",
           "objects": ["p0_pad"],
-          "vanilla_sources": [{"path": "buildings_types/monument_star.ini"}]
+          "vanilla_sources": [
+            {"path": "buildings_types/monument_star.ini"}
+          ]
         },
         "primary": {
           "title": "Loyalty tokens on cargo-airplane pad",
           "objects": ["p0_pad"],
-          "overlays": {"p0_pad": "overlays/S6/p0_pad"},
-          "vanilla_sources": [{"path": "buildings_types/monument_star.ini"}]
+          "overlays": {
+            "p0_pad": "overlays/S6/p0_pad"
+          },
+          "vanilla_sources": [
+            {"path": "buildings_types/monument_star.ini"}
+          ]
         }
       }
     },
@@ -164,6 +206,41 @@
           "vanilla_sources": [
             {"path": "buildings_types/gas_station.ini"},
             {"path": "airplanes/an14/script.ini"}
+          ]
+        }
+      }
+    },
+    "S9": {
+      "variants": {
+        "primary": {
+          "title": "One rocket: built, carried by rail and launched vertically",
+          "objects": ["p0_factory", "p0_launch", "p0_wagon", "p0_heli_plain", "p0_heli_canbe", "p0_heli_mustbe"],
+          "overlays": {
+            "p0_factory": "overlays/S9/p0_factory"
+          },
+          "vanilla_sources": [
+            {"path": "helicopters/mi6/script.ini"},
+            {"path": "buildings_types/heliport_cargo.ini"},
+            {"path": "buildings_types/spaceforvehicles_big.ini"},
+            {"path": "buildings_types/production_airplane.ini"},
+            {"path": "cwc/vehicles/w_ACFF7081/script.ini"}
+          ]
+        },
+        "rotor": {
+          "title": "Same, with a vanilla rotor in case a helicopter cannot load without one",
+          "objects": ["p0_factory", "p0_launch", "p0_wagon", "p0_heli_plain", "p0_heli_canbe", "p0_heli_mustbe"],
+          "overlays": {
+            "p0_factory": "overlays/S9/p0_factory",
+            "p0_heli_plain": "overlays/S9-rotor/p0_heli_plain",
+            "p0_heli_canbe": "overlays/S9-rotor/p0_heli_canbe",
+            "p0_heli_mustbe": "overlays/S9-rotor/p0_heli_mustbe"
+          },
+          "vanilla_sources": [
+            {"path": "helicopters/mi6/script.ini"},
+            {"path": "buildings_types/heliport_cargo.ini"},
+            {"path": "buildings_types/spaceforvehicles_big.ini"},
+            {"path": "buildings_types/production_airplane.ini"},
+            {"path": "cwc/vehicles/w_ACFF7081/script.ini"}
           ]
         }
       }

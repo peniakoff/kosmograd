@@ -70,6 +70,28 @@ def require(path: Path, errors: list[str]) -> None:
         errors.append(f"missing {path.relative_to(ROOT)}")
 
 
+def check_format(path: Path, content: str) -> list[str]:
+    """Rules every working Workshop item we inspected follows."""
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    code = [line for line in lines if not line.startswith(("//", "-"))]
+    problems = [f"'#' is not a comment: {line}" for line in lines if line.startswith("#")]
+    if path.name == "renderconfig.ini":
+        if not code or code[0] != "$TYPE_WORKSHOP":
+            problems.append("must start with $TYPE_WORKSHOP")
+        if not code or code[-1] != "END":
+            problems.append("must close with END")
+    elif not code or code[-1].lower() != "end":
+        problems.append("must close with end")
+    if path.name == "building.ini":
+        connections = [line for line in code if re.match(r"\$CONNECTION_\w+$", line)]
+        through = [line == "$CONNECTION_RAIL_ALLOWPASS" for line in connections]
+        if sum(through) % 2:
+            problems.append("$CONNECTION_RAIL_ALLOWPASS must come in pairs")
+        if through != sorted(through, reverse=True):
+            problems.append("$CONNECTION_RAIL_ALLOWPASS must precede other connections")
+    return problems
+
+
 def validate_object(kind: str, path: Path, prototype: bool, errors: list[str]) -> None:
     if not path.is_dir():
         return
@@ -93,6 +115,8 @@ def validate_object(kind: str, path: Path, prototype: bool, errors: list[str]) -
         except ValueError as exc:
             errors.append(str(exc))
             continue
+        for problem in check_format(text_file, content):
+            errors.append(f"{text_file.relative_to(ROOT)}: {problem}")
         if not prototype and PLACEHOLDER_RE.search(content):
             errors.append(f"placeholder marker in {text_file.relative_to(ROOT)}")
 
@@ -104,6 +128,11 @@ def main() -> int:
 
     for kind, path in entries:
         validate_object(kind, path, args.prototype, errors)
+    for pattern in ("workshop/*/*/*.ini", "experiments/p0/assets/*/*.ini", "experiments/p0/overlays/*/*/*.ini"):
+        for text_file in sorted(ROOT.glob(pattern)):
+            if text_file.parent not in {path for _, path in entries}:
+                for problem in check_format(text_file, read_text(text_file)):
+                    errors.append(f"{text_file.relative_to(ROOT)}: {problem}")
 
     if not args.prototype:
         if BLOCKER.exists():

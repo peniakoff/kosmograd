@@ -10,10 +10,16 @@ blender --factory-startup --background --python experiments/p0/build_fixtures.py
 ```
 
 This writes canonical test `.blend` files and Y-up OBJ exports under
-`generated/`. Open every OBJ in ModelViewer, verify scale/orientation, then save
-the resulting NMF as `model.nmf` for buildings or `main.nmf` for vehicles in the
-matching `assets/` directory. Save `material.mtl` there and point it at the
-generated flat `diffuse.dds`.
+`generated/`. Then create every NMF, `material.mtl` and missing texture:
+
+```bash
+python experiments/p0/build_meshes.py
+```
+
+`tools/obj_to_nmf.py` writes a layout derived from vanilla meshes. Open at least
+`p0_pipeline_shed/model.nmf` in ModelViewer before the first game run; if it does
+not load, save the OBJ through ModelViewer instead. Buildings are mirrored in X,
+vehicles are not, and P0A's asymmetric shed is the check.
 
 The harness refuses to stage an incomplete fixture:
 
@@ -34,3 +40,34 @@ python tools/p0_harness.py stage --spike S7 --layout split \
 
 Never copy Steam IDs, saves, generated bbox/fire files, or full recordings into
 this directory.
+
+## S9: one rocket for the whole loop
+
+S9 replaces the S1-S4 airplane route as the first gameplay experiment. A single
+`VEHICLETYPE_HELICOPTER` rocket should leave the factory, ride a wagon upright
+and lift off vertically from the pad. Three copies differ only in cargo token,
+so one game session compares them:
+
+| Object | Colour | Cargo token |
+|---|---|---|
+| `p0_heli_plain` | light grey | none |
+| `p0_heli_canbe` | blue | `$CARGOVEHICLE_CANBE_LOADED` |
+| `p0_heli_mustbe` | red | `$CARGOVEHICLE_MUSTBE_LOADED` |
+
+Record each answer per colour:
+
+1. Does the game load, and is the rocket listed as a helicopter?
+2. Can it be bought and stand upright on a vanilla heliport, then take off?
+3. Can `p0_wagon` load it at a vanilla vehicle storage with rail?
+4. Does `p0_factory` offer it for production and hand it to the wagon?
+5. Does `p0_launch` unload it from the wagon?
+6. Can that same rocket then take off from `p0_launch`?
+
+S9 passes only if one colour answers yes to all six. If question 1 crashes the
+game, repeat with `--variant rotor`. Use the split layout:
+
+```bash
+python tools/p0_harness.py stage --spike S9 --layout split \
+  --wip /.../workshop_wip/<BUILDING_ITEM_ID> \
+  --vehicle-wip /.../workshop_wip/<VEHICLE_ITEM_ID>
+```

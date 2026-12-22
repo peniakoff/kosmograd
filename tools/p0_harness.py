@@ -24,6 +24,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "experiments" / "p0" / "manifest.json"
 MANAGED_FILE = ".kosmograd-p0-managed.json"
+# Written by earlier versions; removed on the next stage.
 MANAGED_COMMENT = "# Managed by tools/p0_harness.py"
 OBJECT_RE = re.compile(r"^\$OBJECT_(BUILDING|VEHICLE)\s+(\S+)\s*$")
 DLC_PATH_RE = re.compile(
@@ -181,9 +182,14 @@ def _rewrite_config(wip: Path, old_lines: Iterable[str], new_lines: list[str]) -
     ]
     while kept and not kept[-1].strip():
         kept.pop()
-    content = "\n".join(kept)
     if new_lines:
-        content += f"\n\n{MANAGED_COMMENT}\n" + "\n".join(new_lines)
+        # Working items list objects before the item name, and nothing after $END.
+        position = next(
+            (i for i, line in enumerate(kept) if line.split()[:1] in (["$ITEM_NAME"], ["$END"])),
+            len(kept),
+        )
+        kept[position:position] = [*new_lines, ""] if position < len(kept) else new_lines
+    content = "\n".join(kept)
     config.write_text(content + "\n", encoding="utf-8")
 
 

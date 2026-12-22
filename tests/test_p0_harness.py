@@ -126,6 +126,16 @@ class P0HarnessTests(unittest.TestCase):
         self.assertTrue((wip / "vehicles" / "rocket" / "script.ini").is_file())
         self.assertEqual((wip / "notes.txt").read_text(encoding="utf-8"), "keep")
 
+    def test_objects_are_listed_before_the_item_name_and_end(self) -> None:
+        wip = self._wip()
+        with (wip / "workshopconfig.ini").open("a", encoding="utf-8") as handle:
+            handle.write('$ITEM_NAME "x"\n$ITEM_DESC "y"\n$END\n')
+        self._stage(wip)
+        self._stage(wip)
+        lines = (wip / "workshopconfig.ini").read_text(encoding="utf-8").split("\n")
+        self.assertLess(lines.index("$OBJECT_VEHICLE vehicles/rocket"), lines.index('$ITEM_NAME "x"'))
+        self.assertEqual([line for line in lines if line][-1], "$END")
+
     def test_staging_is_idempotent_and_replaces_only_managed_trees(self) -> None:
         wip = self._wip()
         self._stage(wip)
@@ -136,7 +146,7 @@ class P0HarnessTests(unittest.TestCase):
         config = (wip / "workshopconfig.ini").read_text(encoding="utf-8")
         self.assertEqual(config.count("$OBJECT_BUILDING"), 1)
         self.assertEqual(config.count("$OBJECT_VEHICLE"), 1)
-        self.assertEqual(config.count(p0_harness.MANAGED_COMMENT), 1)
+        self.assertNotIn(p0_harness.MANAGED_COMMENT, config)
         self.assertFalse((wip / "vehicles" / "rocket" / "stale.txt").exists())
         self.assertTrue((wip / "unmanaged.txt").is_file())
         self.assertIn("overlaid", (wip / "vehicles" / "rocket" / "script.ini").read_text())
@@ -167,7 +177,10 @@ class P0HarnessTests(unittest.TestCase):
 
         real = self._wip("104")
         link = self.root / "workshop_wip" / "linked"
-        link.symlink_to(real, target_is_directory=True)
+        try:
+            link.symlink_to(real, target_is_directory=True)
+        except OSError as exc:  # Windows without the symlink privilege
+            self.skipTest(f"symlinks unavailable: {exc}")
         with self.assertRaises(p0_harness.HarnessError):
             self._stage(link)
 
