@@ -2,7 +2,7 @@
 
 A space-program expansion for **Workers & Resources: Soviet Republic**.
 
-The republic already knows how to mine, smelt, and ship. Kosmograd asks it to put something into the sky. The first chapter, **Sputnik**, is a playable launch loop: build the rocket body, carry it by rail to the assembly center, raise the finished rocket on the pad and launch it from mission control.
+The republic already knows how to mine, smelt, and ship. Kosmograd asks it to put something into the sky. The first chapter, **Sputnik**, is a playable launch loop: build the rocket body, carry it by truck to the assembly center, raise the finished rocket on the pad and launch it from mission control.
 
 The mod uses only our own models and the tokens of the base game. It does not need the Space Program DLC.
 
@@ -33,10 +33,10 @@ steel, aluminium, plastics, fabric, mechanical and electric components, electron
         │
         ▼
 Rocket Factory ──── builds "Zarya-K1 Body"
-        │  railway, a locomotive is enough
+        │  road, on the Body Carrier truck
         ▼
 Assembly Center ─── assembles "Zarya-K1" from the body
-        │  same railway line
+        │  railway, a locomotive is enough
         ▼
 Launch Pad ──────── the rocket stands upright
         │

@@ -21,7 +21,7 @@ seven base game materials
         │
         ▼
 kosm_rocket_factory     builds kosm_zarya_k1_body
-        │  train
+        │  kosm_body_carrier on the road
         ▼
 kosm_assembly_center    body + labour → kosm_zarya_k1
         │  train
@@ -31,14 +31,15 @@ kosm_launch_pad         the rocket stands upright
 kosm_mission_control    launches it
 ```
 
-1. **Body and rocket are rail vehicles.** Both are `$TYPE VEHICLETYPE_RAIL_VAGON`. A locomotive on a line couples them directly; there is no transport wagon.
+1. **The body travels as cargo.** It is a `VEHICLETYPE_ROAD` vehicle without an engine. The truck `kosm_body_carrier` loads it because of `$RESOURCE_ALLOW_ONLY vehicles`. The player must pick the body as the cargo type at both stops; "any material" does not cover it.
 2. **The factory** is a production line for rocket parts. The game works out the material bill from the mass of the body.
-3. **The assembly center** is a production line for rockets. It needs labour and one body. How the body gets from the train into the hall is not solved yet, see [S11](evidence/p0/S11.md).
+3. **The assembly center** is a production line for rockets. It needs labour and one body, which the carrier unloads into its vehicle storage ([S11](evidence/p0/S11.md)).
 4. **The rocket names its body** in `$ROCKET_PART`. That makes the body a required input and also the model the player sees on the pad and in flight.
-5. **The pad** is an aircraft parking area with the rocket subtype. The train unloads on a side track.
-6. **Mission control** needs university-educated dispatchers. Two of the five are enough to launch.
+5. **The rocket is a rail vehicle** (`VEHICLETYPE_RAIL_VAGON`). A locomotive on a line couples it directly; there is no transport wagon.
+6. **The pad** is an aircraft parking area with the rocket subtype. The train unloads on a side track.
+7. **Mission control** needs university-educated dispatchers. Two of the five are enough to launch.
 
-All three rail buildings let trains drive through, so one straight track can serve the whole complex.
+The factory, the assembly center and the pad let trains drive through. The factory and the assembly center also have a road connection for the carrier and for material deliveries.
 
 Zarya-K1 defines no fuel capacity, so the launch needs no fuel. The pad has a small fuel storage for later rockets.
 

@@ -21,7 +21,8 @@ These objects ship. Their ini files in `workshop/` and the generator in `tools/b
 | `kosm_launch_pad` | `$TYPE_AIRPLANE_PARKING` + `$SUBTYPE_ROCKET_ASSEMBLY` | Raises the rocket on the stand |
 | `kosm_mission_control` | `$TYPE_AIRPLANE_TOWER` + `$SUBTYPE_ROCKET_ASSEMBLY` | Launches it |
 | `kosm_zarya_monument` | `$TYPE_MONUMENT` | Raises loyalty nearby |
-| `kosm_zarya_k1_body` | `$TYPE VEHICLETYPE_RAIL_VAGON` + `$SPACE_ROCKETPART` | 33 m, 22 t, moved by any locomotive |
+| `kosm_zarya_k1_body` | `$TYPE VEHICLETYPE_ROAD` + `$SPACE_ROCKETPART` | 33 m, 22 t, cargo of the body carrier |
+| `kosm_body_carrier` | `$TYPE VEHICLETYPE_ROAD` + `$RESOURCE_ALLOW_ONLY vehicles` | 25 m truck, 22 t capacity, bought in a road depot |
 | `kosm_zarya_k1` | `$TYPE VEHICLETYPE_RAIL_VAGON` + `$SPACE_ROCKET` | The rocket; uses the body as its visible part |
 
 ---
@@ -296,7 +297,6 @@ $STORAGE_EXPORT RESOURCE_TRANSPORT_VEHICLES 2
 $CONNECTION_RAIL
 $STATION_NOT_BLOCK
 $VEHICLE_UNLOADINGLOADING_MAXVAGONS 2
-$LONG_TRAINS
 ```
 
 Rail coordinates (long axis Z, rails along Z through the hall):

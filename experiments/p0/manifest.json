@@ -318,7 +318,7 @@
     "S11": {
       "variants": {
         "primary": {
-          "title": "S10 plus a parts plant and a hall that stores the rocket body",
+          "title": "S10 plus a parts plant, a hall that stores the rocket body and two carriers",
           "objects": [
             "p0_factory",
             "p0_launch",
@@ -332,7 +332,8 @@
             "p0_native_rocket",
             "p0_native_body",
             "p0_parts_plant",
-            "p0_parts_hall"
+            "p0_parts_hall",
+            "p0_road_carrier"
           ],
           "overlays": {
             "p0_factory": "overlays/S10/p0_factory",
@@ -340,9 +341,11 @@
             "p0_native_pad": "overlays/S10/p0_native_pad",
             "p0_native_tower": "overlays/S10/p0_native_tower",
             "p0_native_rocket": "overlays/S10/p0_native_rocket",
-            "p0_native_body": "overlays/S10/p0_native_body",
+            "p0_native_body": "overlays/S11/p0_native_body",
             "p0_parts_plant": "overlays/S11/p0_parts_plant",
-            "p0_parts_hall": "overlays/S11/p0_parts_hall"
+            "p0_parts_hall": "overlays/S11/p0_parts_hall",
+            "p0_wagon": "overlays/S11/p0_wagon",
+            "p0_road_carrier": "overlays/S11/p0_road_carrier"
           },
           "vanilla_sources": [
             {"path": "helicopters/mi6/script.ini"},

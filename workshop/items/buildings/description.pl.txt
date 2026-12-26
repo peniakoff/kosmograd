@@ -12,11 +12,12 @@ CO ZAWIERA
 - Pomnik Zarya-K1: zwiększa lojalność w okolicy.
 
 JAK WYSTRZELIĆ RAKIETĘ
-1. Ustaw fabrykę, centrum montażowe i wyrzutnię wzdłuż jednego toru. Pociąg może przejechać przez wszystkie trzy budynki.
+1. Połącz fabrykę z centrum montażowym drogą, a centrum montażowe z wyrzutnią torem.
 2. Połącz fabrykę, centrum montażowe i centrum kierowania lotem z mieszkaniami chodnikiem albo dowoź pracowników autobusem.
 3. Dostarcz materiały do fabryki i dodaj do jej planu produkcji "Zarya-K1 Body". W centrum montażowym dodaj do planu "Zarya-K1".
-4. Utwórz linię kolejową: fabryka, centrum montażowe, wyrzutnia. Na przystanku przy wyrzutni ustaw tylko wyładunek. Wystarczy sama lokomotywa, wagony nie są potrzebne.
-5. Gdy rakieta stoi na wyrzutni, a w pracy jest co najmniej dwóch z pięciu dyspozytorów, otwórz centrum kierowania lotem i naciśnij start.
+4. Kup "Zarya-K1 Body Carrier" w zajezdni pojazdów drogowych. Ustaw dwa przystanki: załadunek w fabryce i wyładunek w centrum montażowym. WAŻNE: na obu przystankach otwórz wybór typu pojazdu (ikona ciężarówki), zaznacz przedmioty z warsztatu i wybierz "Zarya-K1 Body". Ustawienie "dowolny materiał" nie obejmuje części rakiet.
+5. Wyślij lokomotywę z centrum montażowego na wyrzutnię. Na przystanku przy wyrzutni ustaw tylko wyładunek. Wagony nie są potrzebne.
+6. Gdy rakieta stoi na wyrzutni, a w pracy jest co najmniej dwóch z pięciu dyspozytorów, otwórz centrum kierowania lotem i naciśnij start.
 
 WARTO WIEDZIEĆ
 - Rakieta to duże zlecenie: 250 pracowników potrzebuje kilku dni na każdy etap.

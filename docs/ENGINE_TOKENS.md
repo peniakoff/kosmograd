@@ -51,7 +51,7 @@ One type only. Subtype is extra, not a second type.
 | `$VEHICLE_UNLOADING_FACTOR n` | OK |
 | `$VEHICLE_UNLOADINGLOADING_MAXVAGONS n` | OK |
 | `$STATION_NOT_BLOCK` | OK |
-| `$WORKING_VEHICLES_NEEDED n` | OK; does not make a hall accept a rocket part from a train (S11) |
+| `$WORKING_VEHICLES_NEEDED n` | OK; not needed for rocket halls, which take the part into `$STORAGE_IMPORT RESOURCE_TRANSPORT_VEHICLES` (S11) |
 
 ## Rockets (base game, no DLC needed)
 
@@ -119,7 +119,7 @@ Coordinates: two points `(x y z)` `(x2 y2 z2)`. **Y is up.** Y = 0 is ground for
 | `$MOVEMENT_POWER_KW n` | OK |
 | `$MOVEMENT_EMPTY_WEIGHT n` | OK (tons) |
 | `$RESOURCE_TRANSPORT_TYPE RESOURCE_TRANSPORT_OPEN` | COPY — vehicle-carrying wagon pattern; verify without World Maps in S2 |
-| `$RESOURCE_ALLOW_ONLY vehicles` | COPY — narrows the open hold to vehicles; syntax source is World Maps, runtime dependency is forbidden |
+| `$RESOURCE_ALLOW_ONLY vehicles` | OK (S11) — an open hold that carries whole vehicles, rocket parts included. The schedule must name the vehicle type |
 | `$RESOURCE_CAPACITY n` | OK (tons or passengers) |
 | `$CARGOVEHICLE_MUSTBE_LOADED` | **UNVERIFIED** — absent from the pinned base-game definitions; S1 decides whether it works |
 | `$CARGOVEHICLE_CANBE_LOADED` | OK |
@@ -135,7 +135,7 @@ Coordinates: two points `(x y z)` `(x2 y2 z2)`. **Y is up.** Y = 0 is ground for
 | Draft token | Use instead |
 |---|---|
 | `$TYPE WAGON` | `$TYPE VEHICLETYPE_RAIL_VAGON` |
-| `$CARGO_TYPE VEHICLES` | `$RESOURCE_TRANSPORT_TYPE RESOURCE_TRANSPORT_OPEN` + `$RESOURCE_ALLOW_ONLY vehicles` (S2, UNVERIFIED) |
+| `$CARGO_TYPE VEHICLES` | `$RESOURCE_TRANSPORT_TYPE RESOURCE_TRANSPORT_OPEN` + `$RESOURCE_ALLOW_ONLY vehicles` (S11) |
 | `$MAX_CARGO_WEIGHT` | `$RESOURCE_CAPACITY` |
 | `$WHEEL_BOGIE_…` | mesh naming; game infers turning wheels |
 | `$PARTICLE_MOVEMENT factory_big_gray` | building particle; not for vehicles |
