@@ -58,6 +58,8 @@ CORE = [(1.0, 0.0), (1.0, 1.0), (1.6, 1.25), (4.0, 1.3), (19.0, 1.5), (20.5, 1.5
 BOOSTER = [(1.0, 0.0), (1.0, 1.2), (1.6, 1.3), (4.0, 1.35), (9.0, 1.25), (19.5, 0.35), (20.2, 0.0)]
 ROCKET_LENGTH = 33.0
 AXIS_HEIGHT = 5.0  # rocket axis above the rail while lying down
+BODY_AXIS = 3.6  # the loose body rests on its fins
+DECK = 1.3  # deck of the road carrier
 
 Place = Callable[[float, float, float], Vec]
 
@@ -119,10 +121,41 @@ def cradle(m: Model) -> None:
                 m.lathe([(0.0, 0.0), (0.0, 0.45), (0.14, 0.45), (0.14, 0.0)], 10, wheel, "dark")
 
 
+def wheel(m: Model, x: float, y: float, z: float, radius: float, width: float) -> None:
+    """Closed wheel with its axle along X, centred on the given point."""
+    m.lathe([(0.0, 0.0), (0.0, radius), (width, radius), (width, 0.0)], 12,
+            lambda a, b, h: (x - width / 2 + h, y + a, z + b), "dark")
+
+
+def body_carrier() -> Model:
+    """Low heavy truck for the rocket body. The front is +Z, the body lies above the cab."""
+    m = Model(TILES)
+    m.use("Chassis")
+    m.box("steel", (-1.5, 1.5), (0.95, DECK), (-12.0, 9.0))
+    for x in (-1.0, 1.0):
+        m.box("dark", (x - 0.2, x + 0.2), (0.6, 0.95), (-12.0, 12.6))
+    m.box("hazard", (-1.55, 1.55), (0.85, 1.35), (-12.15, -12.0))
+    # Saddles end just inside the hull above them.
+    for z, half, top in ((-11.0, 2.2, 1.85), (-5.5, 1.9, 2.25), (6.0, 0.9, 3.45)):
+        m.box("steel_red", (-half, half), (DECK, top), (z - 0.25, z + 0.25))
+    m.use("Cab")
+    m.box("steel_red", (-1.45, 1.45), (0.7, 1.9), (9.6, 12.8))
+    m.box("glass", (-1.35, 1.35), (1.9, 2.75), (10.4, 12.7))
+    m.box("steel_red", (-1.4, 1.4), (2.75, 2.9), (10.3, 12.75))
+    m.box("dark", (-1.4, 1.4), (1.9, 2.6), (9.6, 10.2))
+    m.box("hazard", (-1.45, 1.45), (0.55, 0.95), (12.8, 12.95))
+    m.use("Wheels")
+    for z in (-10.8, -9.3, -7.8, -6.3, 0.0, 1.5, 7.9, 11.6):
+        for x in (-1.25, 1.25):
+            wheel(m, x, 0.5, z, 0.5, 0.45)
+    return m
+
+
 def rocket_vehicle(*, on_wagon: bool) -> Model:
     m = Model(TILES)
     m.use("Rocket")
-    rocket(m, lying(AXIS_HEIGHT, -ROCKET_LENGTH / 2), core=28, booster=18, nozzle=10)
+    axis = AXIS_HEIGHT if on_wagon else BODY_AXIS
+    rocket(m, lying(axis, -ROCKET_LENGTH / 2), core=28, booster=18, nozzle=10)
     if on_wagon:
         cradle(m)
     return m
@@ -411,6 +444,7 @@ ASSETS: dict[str, tuple[str, Callable[[], Model], int]] = {
     "buildings/kosm_mission_control": ("model.nmf", mission_control, 5000),
     "vehicles/kosm_zarya_k1": ("main.nmf", lambda: rocket_vehicle(on_wagon=True), 10000),
     "vehicles/kosm_zarya_k1_body": ("main.nmf", lambda: rocket_vehicle(on_wagon=False), 10000),
+    "vehicles/kosm_body_carrier": ("main.nmf", body_carrier, 3000),
 }
 
 # --------------------------------------------------------------------------

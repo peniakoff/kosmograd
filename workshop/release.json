@@ -74,6 +74,15 @@
         "main.nmf",
         "material.mtl"
       ]
+    },
+    "kosm_body_carrier": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_body_carrier",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
     }
   },
   "spikes": {
@@ -88,7 +97,8 @@
             "kosm_launch_pad",
             "kosm_mission_control",
             "kosm_zarya_k1",
-            "kosm_zarya_k1_body"
+            "kosm_zarya_k1_body",
+            "kosm_body_carrier"
           ]
         }
       }

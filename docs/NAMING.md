@@ -18,6 +18,7 @@ A trademark / Workshop search runs before public 1.0 (checklist in [WORKSHOP.md]
 | Sputnik | Chapter / subtitle only | — | 1957 orbital era | The first loop, not the hardware id |
 | Zarya-K1 | Light orbital rocket | `kosm_zarya_k1` | R-7 / 8K71 class | Sunrise; K = Kosmograd |
 | Zarya-K1 Body | Rocket body made in the factory, part of Zarya-K1 | `kosm_zarya_k1_body` | R-7 / 8K71 class | |
+| Zarya-K1 Body Carrier | Road truck that takes the body from the factory to the assembly center | `kosm_body_carrier` | Heavy missile carriers | |
 | Zarya-K2 | Medium rocket (P3) | `kosm_zarya_k2` | R-7A / Vostok-era lift | |
 | Bogatyr | Heavy rocket (P3) | `kosm_bogatyr` | N1-inspired silhouette, not a copy | Epic knight |
 | Vestnik-1 | First satellite (cargo vehicle) | `kosm_vestnik_1` | Sputnik 1 | Herald |
