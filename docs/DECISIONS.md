@@ -9,6 +9,8 @@ Two source documents described Kosmograd. They agree on the feeling and disagree
 
 ## Decision 1 — Prove and ship the four-asset core first
 
+> Replaced by Decision 10. Kept as the record of the first plan.
+
 **Choice.** P1 contains the Assembly Center, Zarya-K1, Transporter-Erector and Launch Pad. It is resource-fed. The stage, satellite and dedicated fuel factories move to P3 and require S8 before implementation. The full cosmodrome is P4.
 
 **Why.** The unique risk is the cargo-airplane lifecycle, not factory modelling. Four assets prove that lifecycle with less sunk art. Parallel stage deliveries that cannot gate rocket output would violate the real-logistics pillar rather than deepen it.
@@ -31,6 +33,8 @@ P0 spikes S1 and S2 exist because the remaining uncertainty is empirical, not rh
 
 ## Decision 4 — Airplane rocket is the launch candidate. No fallback is accepted yet.
 
+> Replaced by Decision 10. The airplane was never tested in game.
+
 **Choice.**
 
 1. **Primary (MD).** Zarya-K1 is `$TYPE VEHICLETYPE_AIRPLANE` with `$CARGOVEHICLE_MUSTBE_LOADED`, near-zero `$TAKEOFF_DISTANCE`, mesh authored nose-up. The pad parks it on `$AIRPLANE_STATION_50M`. Takeoff is the show.
@@ -52,7 +56,7 @@ P0 spikes S1 and S2 exist because the remaining uncertainty is empirical, not rh
 |---|---|---|
 | Building | `building.ini` + `renderconfig.ini` | `model.nmf` |
 | Vehicle | `script.ini` | `main.nmf` |
-| Workshop | `workshopconfig.ini` + `description.txt` + preview image | — |
+| Workshop | `workshopconfig.ini` + descriptions in English and Polish + preview image | — |
 
 The MD called everything `script.ini`. The PDF used JSON. The wiki and the Getting Started threads win.
 
@@ -63,7 +67,7 @@ Corrected from the MD:
 | MD wrote | Engine actually uses |
 |---|---|
 | `$TYPE WAGON` | `$TYPE VEHICLETYPE_RAIL_VAGON` |
-| `$CARGO_TYPE VEHICLES` | `$RESOURCE_TRANSPORT_TYPE RESOURCE_TRANSPORT_OPEN` + `$RESOURCE_ALLOW_ONLY vehicles` (S2, copied from World Maps syntax without a DLC dependency) |
+| `$CARGO_TYPE VEHICLES` | `$RESOURCE_TRANSPORT_TYPE RESOURCE_TRANSPORT_OPEN` + `$RESOURCE_ALLOW_ONLY vehicles` (S11) |
 | `$MAX_CARGO_WEIGHT 300` | `$RESOURCE_CAPACITY 300` |
 | `$RAIL_NODE` | `$CONNECTION_RAIL` |
 | `$RESOURCE_ALUMINUM` | `aluminium` (and `ecomponents`, `mcomponents`, `eletronics`) |
@@ -92,19 +96,23 @@ There is no scripted mission-duration payout, per-launch loyalty pulse or custom
 
 **Why.** The PDF said "Git from day one". The MD described only the staging tree. Both are true if git is the parent.
 
+## Decision 10 — Native rocket tokens, one rocket, no DLC
+
+**Choice.** The mod uses the rocket types that are already in the base game: `$SPACE_ROCKET`, `$SPACE_ROCKETPART`, `$SUBTYPE_ROCKET_PARTS` and `$SUBTYPE_ROCKET_ASSEMBLY`. All meshes are our own. The first release has five buildings (factory, assembly center, pad, mission control, monument) and three vehicles (rocket, body, body carrier). One rocket goes through the whole loop.
+
+**Why.** S9 showed that a helicopter rocket cannot be carried by rail. S10 showed that the native types take a rocket from the hall to orbit without the Space Program DLC, and that the rocket couples to a locomotive without a wagon. S11 showed that a manufactured body reaches the hall on a truck. Tomasz chose to stay DLC-free and to drop the separate, purchased launch rocket.
+
+**Consequences.** The airplane design and the transporter-erector are not part of the release. Separate stages, a satellite and a fuel refinery stay as later ideas.
+
 ## P0 decision and spike results
 
-Fill these in when S1–S8 from [ROADMAP.md](../ROADMAP.md) are run. Until S1–S7 pass, the architecture in [ARCHITECTURE.md](ARCHITECTURE.md) is a target, not a working machine.
+S1 to S8 belong to the airplane design and were not run in game. S9 to S11 replaced them. Reports are in [evidence/p0](evidence/p0/README.md).
 
 | Spike | Date | Result | Action taken |
 |---|---|---|---|
-| S1 Production line → must-be-loaded airplane | | | |
-| S2 VAB → vehicle-carrying rail wagon | | | |
-| S3 Rail wagon → cargo-airplane stand | | | |
-| S4 Complete airplane lifecycle | | | |
-| S5 Pad refuelling and measured consumption | | | |
-| S6 Loyalty context and timing | | | |
-| S7 Mixed Workshop item and paths | | | |
-| S8 Manufactured vehicles as causal inputs | | | |
+| S1–S8 airplane design | | not run | Replaced by S9–S11 |
+| S9 Helicopter rocket as rail cargo | 2026-12-26 | FAIL | Dropped |
+| S10 Native rocket, hall to orbit | 2026-12-26 | PASS | Basis of the release models |
+| S11 Rocket part from factory to hall | 2026-12-26 | body delivered by road | Body carrier added to the release |
 
-**P0 decision:** `NOT MADE` — replace with `GO`, `PIVOT` or `STOP`, date and rationale after S1–S7.
+**P0 decision:** see [DECISION.md](evidence/p0/DECISION.md).

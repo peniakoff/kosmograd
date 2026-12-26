@@ -4,6 +4,15 @@ Format: keep a human-readable list. Breaking save changes go in **bold** at the 
 
 ## Unreleased
 
+- Rebuilt the mod around the rocket types of the base game. One rocket goes from the factory to the launch; no DLC is needed.
+- Added five buildings: Rocket Factory, Assembly Center, Launch Pad, Mission Control and the Zarya monument.
+- Added three vehicles: Zarya-K1, Zarya-K1 Body and Zarya-K1 Body Carrier.
+- Added `tools/build_assets.py`, which generates release models, textures and menu pictures from code, and `workshop/release.json`, which lists what ships.
+- Split the mod into two Workshop items, buildings and vehicles, with Polish and English descriptions.
+- Tested the rocket mechanism in game version 1.2.0.9 (reports S9 to S11).
+
+Earlier work on the first, airplane-based design:
+
 - Added the P0A/S1–S7 experiment catalog, deterministic Blender grey-box generator, flat materials, safe Workshop WIP staging/verification harness, unit tests and evidence templates. In-game results remain explicitly `NOT RUN` pending ModelViewer conversion and private-WIP testing.
 - Corrected the candidate vehicle-wagon pattern to `RESOURCE_TRANSPORT_OPEN` plus `RESOURCE_ALLOW_ONLY vehicles`; kept `$CARGOVEHICLE_MUSTBE_LOADED` unverified until S1 and prohibited the World Maps syntax reference from becoming a DLC dependency.
 - Initial repository structure: vision, merged architecture, Sputnik P1 catalog, asset bible, Blender / Blender MCP pipeline, Workshop staging folders with annotated `building.ini` / `script.ini` templates.

@@ -1,27 +1,26 @@
 # Gameplay loop
 
-The player never clicks a "Launch" button in empty air. The pad only does something when every input has physically arrived.
+The launch only becomes possible when the rocket has physically arrived on the pad.
 
-## Sputnik core loop (P1) — the contract
+## Core loop
 
-1. Mid/late-game republic already smelts steel and aluminium and makes `mcomponents` and `ecomponents` / `eletronics`.
-2. **Assembly Center** receives vanilla resources and emits **Zarya-K1**, an airplane flagged for transport as cargo.
-3. Player assigns a locomotive plus the **Transporter-Erector** wagon. The verified loading arrangement places Zarya-K1 on the train and carries it over the tested railway geometry to the pad.
-4. The pad unloads the rocket onto the airplane stand.
-5. If P0 proves fuel transfer, vanilla fuel must reach the pad before departure.
-6. The rocket completes the exact lifecycle demonstrated by spike S4. Documentation must name that behavior precisely; it must not say "launch and despawn" unless both occurred in game.
-7. Any monument loyalty is a static district or completion benefit unless spike S6 proves an event-driven effect.
+1. The republic already makes or buys steel, aluminium, plastics, fabric, mechanical and electric components and electronics.
+2. The **Rocket Factory** turns them into the **Zarya-K1 Body**.
+3. The **Body Carrier** truck takes the body to the **Assembly Center** by road. The player picks the body as the cargo type at both stops.
+4. Workers in the Assembly Center turn the body into **Zarya-K1**.
+5. A locomotive takes the rocket to the **Launch Pad** by rail.
+6. The player launches it from **Mission Control**.
 
-If required resources, staff or rail transport are missing, the core loop stops. Fuel is part of this gate only after S5 passes.
+If materials, staff or transport are missing, the loop stops at that point. Zarya-K1 needs no fuel.
 
 ## Player-facing difficulty (by design)
 
-- **Professors.** Factories will not run on elementary labour. The player must have universities before aerospace is honest.
-- **Verified rail geometry.** The erector mesh is long. P0 records the supported minimum curve and switch layout instead of relying only on a warning.
-- **Fuel may be a gate.** Include it only if the pad-to-airplane transfer and consumption are measurable.
-- **One pad.** `$STATION_NOT_BLOCK` exists so a fuel tanker and a train can coexist. It is not a second pad.
+- **Labour.** The game derives material and workdays from the mass of the vehicle, so a heavier rocket costs more.
+- **Educated dispatchers.** Mission Control needs university graduates.
+- **Two kinds of transport.** The body needs a road, the finished rocket needs a track.
+- **One pad.** Two rockets cannot stand on it at the same time.
 
-## What the player is not asked to do in P1
+## What the player is not asked to do
 
 - Train cosmonauts.
 - Research a tech tree (years on `$AVAILABLE` are the only gate).
@@ -29,11 +28,11 @@ If required resources, staff or rail transport are missing, the core loop stops.
 - Recover boosters.
 - Export Vestnik-1 for cash.
 
-## P3 extended logistics
+## Later: extended logistics
 
-Rocket Factory, Satellite Factory, K-1 stages, Vestnik-1 and the dedicated Fuel Refinery are P3 content. Start them only after S8 proves that physical vehicle deliveries can causally gate Zarya production. Parallel decorative deliveries that do not affect the output do not satisfy the project pillar of real logistics.
+Satellite Factory, separate K-1 stages, Vestnik-1 and the dedicated Fuel Refinery are later ideas. Parallel decorative deliveries that do not affect the output do not satisfy the project pillar of real logistics.
 
-## P4 layers (do not leak into P1 assets)
+## Later layers (not in the first release)
 
 | Layer | Loop addition |
 |---|---|
@@ -46,4 +45,4 @@ Crewed flight uses **passengers**, not a new "crew" resource. Training center is
 
 ## Failure
 
-P1 is deterministic: inputs + staff + verified transport state = the verified endpoint. Random failure is out of scope for the v1 line.
+The loop is deterministic: inputs, staff and transport give a launch. Random failure is out of scope for the v1 line.
