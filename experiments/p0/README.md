@@ -71,3 +71,25 @@ python tools/p0_harness.py stage --spike S9 --layout split \
   --wip /.../workshop_wip/<BUILDING_ITEM_ID> \
   --vehicle-wip /.../workshop_wip/<VEHICLE_ITEM_ID>
 ```
+
+Result: S9 failed at question 3. See `docs/evidence/p0/S9.md`.
+
+## S10: native rocket tokens without the DLC
+
+S10 replaces the helicopter rocket. The hall, pad and tower use the base game's
+`$SUBTYPE_ROCKET_ASSEMBLY`, and the rocket uses `$SPACE_ROCKET`. All meshes are
+our placeholders. The loop to check is: assemble in the hall, collect by
+locomotive, leave on the pad, launch from the tower.
+
+`p0_native_body` is the visible rocket. The game draws only `$ROCKET_PART`
+entries on the pad and in flight, and names them `<item id>/<folder>`. Sources
+write `{ITEM_ID}` and `stage` fills in the id from the target directory name.
+
+Observations are in `docs/evidence/p0/S10.md`. Still open: making the body in a
+parts plant and delivering it to the hall.
+
+```bash
+python tools/p0_harness.py stage --spike S10 --layout split \
+  --wip /.../workshop_wip/<BUILDING_ITEM_ID> \
+  --vehicle-wip /.../workshop_wip/<VEHICLE_ITEM_ID>
+```

@@ -151,6 +151,15 @@ class P0HarnessTests(unittest.TestCase):
         self.assertTrue((wip / "unmanaged.txt").is_file())
         self.assertIn("overlaid", (wip / "vehicles" / "rocket" / "script.ini").read_text())
 
+    def test_stage_fills_in_the_item_id_placeholder(self) -> None:
+        overlay = self.root / "overlays" / "rocket" / "script.ini"
+        overlay.write_text("$ROCKET_PART {ITEM_ID}/body\n", encoding="utf-8")
+        wip = self._wip("4242")
+        self._stage(wip, layout="flat", variant="overlay")
+        staged = (wip / "rocket" / "script.ini").read_text(encoding="utf-8")
+        self.assertEqual(staged, "$ROCKET_PART 4242/body\n")
+        self.assertIn("{ITEM_ID}", overlay.read_text(encoding="utf-8"))
+
     def test_flat_and_split_layouts(self) -> None:
         flat = self._wip("101")
         self._stage(flat, layout="flat")

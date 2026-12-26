@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Steam build / DLC | `23935965` / final run with World Maps disabled |
+| Steam build / DLC | `26953348` / final run with World Maps disabled |
 | Vanilla source / SHA-256 | `buildings_types/gas_station.ini` / `700861707bf15546ce7fc64cb25cface3853afb3f229df3a0500a464279404b1` |
 | INI diff | `experiments/p0/assets/p0_pipeline_shed/building.ini` |
 | Source fixture / SHA-256 | `generated/p0_pipeline_shed/model.obj` / `931b251e680268b9edf553cb874820944d5aa2618432342df88fd6cec06b6e10` |

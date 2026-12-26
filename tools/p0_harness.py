@@ -24,6 +24,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "experiments" / "p0" / "manifest.json"
 MANAGED_FILE = ".kosmograd-p0-managed.json"
+ITEM_ID_PLACEHOLDER = b"{ITEM_ID}"
 # Written by earlier versions; removed on the next stage.
 MANAGED_COMMENT = "# Managed by tools/p0_harness.py"
 OBJECT_RE = re.compile(r"^\$OBJECT_(BUILDING|VEHICLE)\s+(\S+)\s*$")
@@ -209,6 +210,15 @@ def _copy_overlay(source: Path, destination: Path) -> None:
         shutil.copy2(path, target)
 
 
+def _fill_item_id(destination: Path, item_id: str) -> None:
+    # The game refers to workshop vehicles as <item id>/<folder>, and Steam
+    # assigns the id, so sources carry a placeholder instead.
+    for path in sorted(destination.rglob("*.ini")):
+        data = path.read_bytes()
+        if ITEM_ID_PLACEHOLDER in data:
+            path.write_bytes(data.replace(ITEM_ID_PLACEHOLDER, item_id.encode("ascii")))
+
+
 def _stage_target(
     *,
     target: Target,
@@ -241,6 +251,7 @@ def _stage_target(
         if overlay_value:
             overlay = (manifest_path.parent / _safe_relative(overlay_value)).resolve()
             _copy_overlay(overlay, destination)
+        _fill_item_id(destination, wip.name)
         managed_paths.append(relative.as_posix())
         token = "BUILDING" if kind == "building" else "VEHICLE"
         object_lines.append(f"$OBJECT_{token} {relative.as_posix()}")

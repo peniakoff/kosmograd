@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "game_build": "23935965",
+  "game_build": "26953348",
   "objects": {
     "p0_pipeline_shed": {
       "kind": "building",
@@ -65,6 +65,31 @@
       "source": "assets/p0_launch",
       "mesh": "generated/p0_pad/model.obj",
       "required": ["building.ini", "renderconfig.ini", "model.nmf", "material.mtl", "diffuse.dds", "imagegui.png"]
+    },
+    "p0_native_hall": {
+      "kind": "building",
+      "source": "assets/p0_factory",
+      "required": ["building.ini", "renderconfig.ini", "model.nmf", "material.mtl", "diffuse.dds", "imagegui.png"]
+    },
+    "p0_native_pad": {
+      "kind": "building",
+      "source": "assets/p0_launch",
+      "required": ["building.ini", "renderconfig.ini", "model.nmf", "material.mtl", "diffuse.dds", "imagegui.png"]
+    },
+    "p0_native_tower": {
+      "kind": "building",
+      "source": "assets/p0_launch",
+      "required": ["building.ini", "renderconfig.ini", "model.nmf", "material.mtl", "diffuse.dds", "imagegui.png"]
+    },
+    "p0_native_rocket": {
+      "kind": "vehicle",
+      "source": "assets/p0_wagon",
+      "required": ["script.ini", "main.nmf", "material.mtl", "diffuse.dds"]
+    },
+    "p0_native_body": {
+      "kind": "vehicle",
+      "source": "assets/p0_wagon",
+      "required": ["script.ini", "main.nmf", "material.mtl", "diffuse.dds"]
     }
   },
   "spikes": {
@@ -234,6 +259,41 @@
             "p0_heli_plain": "overlays/S9-rotor/p0_heli_plain",
             "p0_heli_canbe": "overlays/S9-rotor/p0_heli_canbe",
             "p0_heli_mustbe": "overlays/S9-rotor/p0_heli_mustbe"
+          },
+          "vanilla_sources": [
+            {"path": "helicopters/mi6/script.ini"},
+            {"path": "buildings_types/heliport_cargo.ini"},
+            {"path": "buildings_types/spaceforvehicles_big.ini"},
+            {"path": "buildings_types/production_airplane.ini"},
+            {"path": "cwc/vehicles/w_ACFF7081/script.ini"}
+          ]
+        }
+      }
+    },
+    "S10": {
+      "variants": {
+        "primary": {
+          "title": "Factory with an apron edge, plus the base-engine rocket tokens without DLC assets",
+          "objects": [
+            "p0_factory",
+            "p0_launch",
+            "p0_wagon",
+            "p0_heli_plain",
+            "p0_heli_canbe",
+            "p0_heli_mustbe",
+            "p0_native_hall",
+            "p0_native_pad",
+            "p0_native_tower",
+            "p0_native_rocket",
+            "p0_native_body"
+          ],
+          "overlays": {
+            "p0_factory": "overlays/S10/p0_factory",
+            "p0_native_hall": "overlays/S10/p0_native_hall",
+            "p0_native_pad": "overlays/S10/p0_native_pad",
+            "p0_native_tower": "overlays/S10/p0_native_tower",
+            "p0_native_rocket": "overlays/S10/p0_native_rocket",
+            "p0_native_body": "overlays/S10/p0_native_body"
           },
           "vanilla_sources": [
             {"path": "helicopters/mi6/script.ini"},

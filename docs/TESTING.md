@@ -8,7 +8,7 @@ The automated part of the P0 environment is pinned below. A test result without 
 
 | Field | Value |
 |---|---|
-| Game version / build | Steam build `23935965` |
+| Game version / build | Steam build `26953348` |
 | Operating system | Fedora Linux 44, kernel `7.1.10-200.fc44.x86_64` |
 | DLC enabled | World Maps installed as a syntax reference; **disabled for final P0 runs** |
 | Realistic mode / difficulty settings | `UNSET` |
