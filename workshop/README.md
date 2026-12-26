@@ -1,16 +1,14 @@
-# Kosmograd: Sputnik — Workshop staging
+# Kosmograd: Sputnik — Workshop contents
 
-This directory is the future canonical Workshop staging tree. It is **not installable yet**; read [NOT_INSTALLABLE_YET.md](NOT_INSTALLABLE_YET.md).
+`release.json` lists the objects that ship and the files each one needs. `items/` holds one folder per Workshop item with its configuration, descriptions and preview image. `buildings/` and `vehicles/` hold the objects.
 
-Steam owns `$ITEM_ID` and `$OWNER_ID`. Keep those values in the live deploy copy. Do not commit personal Workshop identifiers to the prototype catalog.
+Folders that `release.json` does not list are unused concepts. They have no models and are never copied into the game.
 
-Meshes (`.nmf`, `.dds`) are not in git yet. Grey-boxes are produced in `blender/` and converted with ModelViewer. Until then, each asset folder holds annotated ini templates and a local README.
-
-See [docs/WORKSHOP.md](../docs/WORKSHOP.md) and [docs/PIPELINE.md](../docs/PIPELINE.md).
-
-Static checks:
+Steam owns `$ITEM_ID` and `$OWNER_ID`. Keep them in the live folder, never in git.
 
 ```bash
-python tools/validate_workshop.py --prototype  # current draft structure
-python tools/validate_workshop.py              # release completeness
+python tools/validate_workshop.py            # the two release items are complete
+python tools/validate_workshop.py --drafts   # ini syntax of everything
 ```
+
+To put the mod into the game see [tools/sync_to_wip.md](../tools/sync_to_wip.md).

@@ -2,9 +2,11 @@
 
 A space-program expansion for **Workers & Resources: Soviet Republic**.
 
-The republic already knows how to mine, smelt, and ship. Kosmograd asks it to put something into the sky. The first chapter — **Sputnik** — aims to deliver a playable launch loop: fabricate the vehicle, haul it on rails, fuel the pad, and light the candle. The required engine behavior is still in feasibility testing; unverified behavior is not a shipped feature.
+The republic already knows how to mine, smelt, and ship. Kosmograd asks it to put something into the sky. The first chapter, **Sputnik**, is a playable launch loop: build the rocket body, carry it by rail to the assembly center, raise the finished rocket on the pad and launch it from mission control.
 
-This repository is the design source of truth and the Workshop staging catalog. Models are built in Blender (including Blender MCP). Configuration is the game's real `$TOKEN` language, not a fictional JSON schema.
+The mod uses only our own models and the tokens of the base game. It does not need the Space Program DLC.
+
+This repository is the design source of truth and the Workshop staging catalog. Release models and textures are generated from code by `tools/build_assets.py`. Configuration is the game's real `$TOKEN` language, not a fictional JSON schema.
 
 | | |
 |---|---|
@@ -24,29 +26,25 @@ This repository is the design source of truth and the Workshop staging catalog. 
 6. **[docs/BLENDER_MCP.md](docs/BLENDER_MCP.md)** — how an AI agent drives Blender against `ASSETS.md`.
 7. **[docs/PROVENANCE.md](docs/PROVENANCE.md)** — what may be copied, what must be attributed, and what the repository license does not relicense.
 
-## The Sputnik loop (target architecture)
+## The Sputnik loop
 
 ```text
-vanilla industry
+steel, aluminium, plastics, fabric, mechanical and electric components, electronics
         │
-        ├─ steel / aluminium / mcomponents / ecomponents
-        │                       │
-        │                       ▼
-        │              Assembly Center (VAB)
-        │                       │  produces Zarya-K1 (cargo-airplane candidate)
-        │                       ▼
-        │         Transporter-Erector (rail wagon)
-        │                       │  gentle-curve railway
-        │                       ▼
-        │                 Launch Pad
-        │                       │  unload → rocket stands on the pad
-        └─ vanilla fuel, if S5 passes ───────────────────────┘
-                                │
-                                ▼
-                         S4-verified endpoint
+        ▼
+Rocket Factory ──── builds "Zarya-K1 Body"
+        │  railway, a locomotive is enough
+        ▼
+Assembly Center ─── assembles "Zarya-K1" from the body
+        │  same railway line
+        ▼
+Launch Pad ──────── the rocket stands upright
+        │
+        ▼
+Mission Control ─── launches it
 ```
 
-P1 proves this four-asset core first. Physical stage, satellite and dedicated fuel factories move to P3 and are built only if the engine can make their deliveries causally necessary.
+One rocket goes through the whole loop. Fuel, satellites and separate stages are later ideas, see [ROADMAP.md](ROADMAP.md).
 
 ## Repository map
 
@@ -58,16 +56,18 @@ kosmograd/
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── docs/                     design, engine, pipeline, testing
-├── workshop/                 WR:SR Workshop item contents (copy into workshop_wip)
-│   ├── workshopconfig.ini
-│   ├── description.txt
+├── workshop/                 contents of the two Workshop items
+│   ├── release.json          which objects ship
+│   ├── items/                name, descriptions and preview of each item
 │   ├── buildings/
 │   └── vehicles/
-├── blender/                  source 3D (grey-box → final), export scripts
-└── tools/                    copy-to-WIP notes and helpers
+├── blender/                  icon rendering and older source models
+├── experiments/p0/           small test objects that proved the engine behavior
+├── tests/
+└── tools/                    asset generator, validator, staging
 ```
 
-The live Steam folder is **not** this repo. Create a WIP item in-game, then copy `workshop/` into `SovietRepublic/media_soviet/workshop_wip/<item_id>/`. Details: [docs/WORKSHOP.md](docs/WORKSHOP.md).
+The live Steam folder is **not** this repo. Buildings and vehicles are two separate items. `tools/p0_harness.py` copies them into `SovietRepublic/media_soviet/workshop_wip/<item_id>/`. Details: [docs/WORKSHOP.md](docs/WORKSHOP.md).
 
 ## Canonical rules (do not drift)
 
@@ -93,7 +93,7 @@ All of it is free. There is no custom engine plugin.
 
 ## Current status
 
-Documentation and non-installable prototype catalog only. No mesh has been imported into the game yet. Do not copy `workshop/` into a live game expecting it to load. P0 first proves the asset pipeline and then the complete gameplay lifecycle. See [ROADMAP.md](ROADMAP.md) and [`workshop/NOT_INSTALLABLE_YET.md`](workshop/NOT_INSTALLABLE_YET.md).
+Pre-alpha. The five buildings and the rocket load in game version 1.2.0.9. The factory makes the body, and a test rocket has flown from hall to orbit. One step is still open: the assembly hall does not yet accept the delivered body ([S11](docs/evidence/p0/S11.md)). Test results are in [docs/evidence/p0/](docs/evidence/p0/README.md). Models and textures are simple and will be replaced in the next version. Nothing has been published on Steam yet.
 
 ## References
 

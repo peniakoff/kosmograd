@@ -4,17 +4,13 @@ Run the relevant matrix on every private or published WIP build. P0 evidence is 
 
 ## Pinned environment
 
-The automated part of the P0 environment is pinned below. A test result without the remaining per-run fields is provisional.
-
 | Field | Value |
 |---|---|
-| Game version / build | Steam build `26953348` |
-| Operating system | Fedora Linux 44, kernel `7.1.10-200.fc44.x86_64` |
-| DLC enabled | World Maps installed as a syntax reference; **disabled for final P0 runs** |
-| Realistic mode / difficulty settings | `UNSET` |
-| Test-map name and revision | `UNSET` |
-| GPU / CPU / resolution for FPS checks | `UNSET` |
-| Source vanilla assets and paths | Recorded with SHA-256 in `docs/evidence/p0/` and `experiments/p0/manifest.json` |
+| Game version / build | 1.2.0.9, Steam build `26953348` |
+| Operating system | Windows 11, DirectX 11.1, 1920×1080 |
+| DLC | None. The Space Program DLC is not installed |
+| Test map | A lab map with unlimited money, seven housing blocks and one railway |
+| Benchmark hardware | Not recorded yet |
 
 Whenever the pinned game build changes, rerun P0 loading plus the entire core-loop script before updating Workshop copy.
 
@@ -49,12 +45,10 @@ Back up both saves with the matching git commit or tag. If saves cannot be distr
 
 ## P0 harness and spike record
 
-Build sources with Blender `5.2.0 LTS`, convert the resulting OBJ files in ModelViewer through Proton 11, then stage only into a Steam-created private WIP:
+See [tools/sync_to_wip.md](../tools/sync_to_wip.md) for the release build. An experiment uses the default manifest instead:
 
 ```bash
-python experiments/p0/build_assets.py
-python tools/p0_harness.py stage --spike S7 --wip /path/to/workshop_wip/ITEM --layout nested
-python tools/p0_harness.py verify --spike S7 --wip /path/to/workshop_wip/ITEM --no-dlc
+python tools/p0_harness.py stage --spike S11 --wip /path/to/workshop_wip/BUILDINGS --layout split --vehicle-wip /path/to/workshop_wip/VEHICLES
 ```
 
 The harness preserves Steam metadata, deletes only paths from its prior managed-state file and refuses targets outside a direct `workshop_wip` child. `workshop/` never receives P0 fixtures.
@@ -73,28 +67,26 @@ Do not record `PARTIAL` as architecture approval. Split an ambiguous result into
 
 ## P1 core-loop script
 
-1. Load the technical save with Kosmograd as the only mod.
-2. Place or inspect the VAB and pad; connect power, workers, rail and any S5-proven fuel route.
-3. Deliver the direct vanilla inputs listed in `ECONOMY.md`.
-4. Remove one required input and verify production stops; restore it.
-5. Confirm Zarya-K1 is produced at the VAB.
-6. Load it onto the transporter-erector using the arrangement proven by S2.
-7. Travel the tested curve and unload using the arrangement proven by S3.
-8. If S5 passed, verify that missing fuel blocks the endpoint and record fuel consumed.
-9. Complete and observe the exact lifecycle proven by S4.
-10. Save, reload and verify there is no stranded or duplicated rocket.
-11. Repeat the complete sequence twice more.
-12. Verify any loyalty effect independently and describe it as static unless S6 proved event timing.
+1. Load the technical save with only the two Kosmograd items active.
+2. Place the factory, the assembly center and the launch pad on one railway. Connect them and mission control to housing.
+3. Deliver the seven materials to the factory. Remove one and check that production stops, then restore it.
+4. Add "Zarya-K1 Body" to the factory plan and "Zarya-K1" to the assembly center plan.
+5. Run a locomotive on a line through factory, assembly center and pad.
+6. Check that the body is left in the assembly center and that assembly starts.
+7. Check that the finished rocket stands upright on the pad.
+8. Launch from mission control. Check flame, smoke, sound and the satellite count.
+9. Save, reload and check for a stranded or duplicated body or rocket.
+10. Check `log.html` for lines that mention `kosm_`.
+11. Repeat the sequence twice more.
 
 Any failed repetition blocks P1 exit.
 
 ## Pathing hunts
 
-- Erector alone, with a locomotive, and in a train longer than the VAB.
-- Tight curve failure radius versus the supported minimum radius.
-- Fuel tanker and train present at the pad together, if fuel is enabled.
-- Rocket behavior with an ordinary airport and external air connection on the same map.
-- Save while the rocket is in the VAB, on the wagon, on the pad and after the endpoint.
+- A long train at the factory and the assembly center.
+- The tightest curve the 33 m body passes.
+- Two bodies on the line at once.
+- Save while the rocket is in the assembly center, on the train, on the pad and after the endpoint.
 
 ## Performance benchmark
 

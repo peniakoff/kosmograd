@@ -1,0 +1,10 @@
+Kosmograd: Sputnik - Rakieta (alfa)
+
+Rakieta Zarya-K1 i jej kadłub, przeznaczone dla przemysłu kosmicznego z "Kosmograd: Sputnik - Budynki". Zasubskrybuj oba elementy. Opis budynków wyjaśnia, jak zbudować i wystrzelić rakietę.
+
+- Zarya-K1 Body (kadłub): powstaje w fabryce rakiet, 22 t, 33 m długości.
+- Zarya-K1: składana w centrum montażowym, startuje z wyrzutni.
+
+Działa bez dodatku Space Program. Nie zmienia żadnych plików gry.
+
+Sprawdzono w wersji gry 1.2.0.9, bez dodatków.

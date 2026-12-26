@@ -1,0 +1,26 @@
+Kosmograd: Sputnik - Buildings (alpha)
+
+Build your own rocket and launch it. Kosmograd adds a small space industry to Workers & Resources: Soviet Republic. It works without the Space Program DLC.
+
+You also need the second item, "Kosmograd: Sputnik - Rocket". Without it the factory and the assembly center have nothing to build.
+
+WHAT IS INCLUDED
+- Rocket Factory: turns steel, aluminium, plastics, fabric, mechanical and electric components and electronics into a rocket body.
+- Assembly Center: assembles the Zarya-K1 rocket from the body.
+- Launch Pad: the rocket arrives by rail and is raised on the stand.
+- Mission Control: launches the rocket. It needs university-educated workers.
+- Zarya-K1 Monument: raises loyalty nearby.
+
+HOW TO LAUNCH A ROCKET
+1. Place the factory, the assembly center and the launch pad along one railway track. Trains can drive through all three.
+2. Connect the factory, the assembly center and mission control to homes with footpaths, or bring workers by bus.
+3. Deliver materials to the factory and add "Zarya-K1 Body" to its production plan. Add "Zarya-K1" to the plan of the assembly center.
+4. Create a railway line: factory, assembly center, launch pad. Set the launch pad stop to unload only. A locomotive is enough, you do not need wagons.
+5. When the rocket stands on the pad and at least two of the five dispatchers are at work, open mission control and press launch.
+
+GOOD TO KNOW
+- The rocket is a large order: 250 workers need several days for each stage.
+- This is an alpha. Models and textures are simple and will be improved.
+- The mod does not change any game files.
+
+Tested with game version 1.2.0.9, without DLC.

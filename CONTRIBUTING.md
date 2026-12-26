@@ -5,14 +5,14 @@ This is a small, opinionated catalog. New content follows the P0 decision gate a
 ## Add or change an asset
 
 1. Edit `docs/ASSETS.md` first (footprint, tokens, sockets, tris). That commit can stand alone.
-2. Grey-box in `blender/assets/...` per `docs/BLENDER.md`.
-3. Fill `workshop/...` from vanilla ini + ModelViewer output.
-4. Add the `$OBJECT_*` line only when the asset is part of the next candidate build.
+2. Add the model to `tools/build_assets.py` and run it. Render the menu icon with `blender/scripts/render_icons.py`.
+3. Write `workshop/.../building.ini` or `script.ini` from the matching vanilla type.
+4. Add the object to `workshop/release.json` and to the `workshopconfig.ini` of its item in `workshop/items/` only when it ships.
 5. Line in `CHANGELOG.md` under Unreleased.
-6. Run `python tools/validate_workshop.py --prototype` and the relevant rows of `docs/TESTING.md`.
+6. Run `python tools/validate_workshop.py --drafts`, `python tools/validate_workshop.py` and the relevant rows of `docs/TESTING.md`.
 7. Update `docs/PROVENANCE.md` for any non-trivial external or AI-assisted source material.
 
-Legacy P3 prototype folders already in `workshop/` are a design catalog, not shipped scope. Do not add new P3/P4 objects to `workshopconfig.ini` until the relevant phase starts.
+Legacy P3 prototype folders already in `workshop/` are a design catalog, not shipped scope. They are not listed in `workshop/release.json`, so they are not part of either item.
 
 ## Ini edits
 
@@ -28,4 +28,4 @@ Docs are English. In-game `$NAME_STR` English until the public-release localizat
 
 ## Release readiness
 
-Do not remove `workshop/NOT_INSTALLABLE_YET.md` until the P0 decision is `GO`, release validation passes and the core test loop is green. Prototype ini files may contain explanatory comments; a release candidate may not contain placeholder instructions.
+A release needs a clean `python tools/validate_workshop.py`, a clean `log.html` and the loop from `docs/TESTING.md` played in the game. Prototype ini files may contain explanatory comments; a release candidate may not contain placeholder instructions.

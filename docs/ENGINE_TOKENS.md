@@ -51,7 +51,24 @@ One type only. Subtype is extra, not a second type.
 | `$VEHICLE_UNLOADING_FACTOR n` | OK |
 | `$VEHICLE_UNLOADINGLOADING_MAXVAGONS n` | OK |
 | `$STATION_NOT_BLOCK` | OK |
-| `$WORKING_VEHICLES_NEEDED n` | OK |
+| `$WORKING_VEHICLES_NEEDED n` | OK; does not make a hall accept a rocket part from a train (S11) |
+
+## Rockets (base game, no DLC needed)
+
+Seen working in Steam build `26953348`, see [evidence S10 and S11](evidence/p0/README.md).
+
+| Token | Use |
+|---|---|
+| `$SUBTYPE_ROCKET_PARTS` | With `$TYPE_PRODUCTION_LINE`: a factory for vehicles marked `$SPACE_ROCKETPART` |
+| `$SUBTYPE_ROCKET_ASSEMBLY` | With `$TYPE_PRODUCTION_LINE`: assembly hall. With `$TYPE_AIRPLANE_PARKING`: launch pad. With `$TYPE_AIRPLANE_TOWER`: launch control |
+| `$SPACE_ROCKET`, `$SPACE_ROCKETPART` | Mark a vehicle as a rocket or as a rocket part |
+| `$ROCKET_PART {ITEM_ID}/<part>` + `x y z` | The part that the hall needs and that is drawn on the pad and in flight. Without the item number the game crashes while loading a save |
+| `$PARTICLE_ROCKET_START`, `_FIRE`, `_SMOKE` | Exhaust emitters |
+| `$RAIL_SECONDARY_NOT_RENDER_ELETRIC` | No catenary poles on the building's own tracks |
+
+`$RESOURCE_VISUALIZATION n` counts all storages in file order, starting at 0. A production line needs one for its export storage, otherwise finished vehicles have nowhere to go.
+
+The material bill of a part comes from its mass. The `$CONSUMPTION` lines only have to list the materials.
 
 ## Buildings — connections and slots
 

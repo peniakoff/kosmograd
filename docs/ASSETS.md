@@ -1,12 +1,28 @@
 # Asset bible — configuration and 3D
 
-This is the only per-asset specification. If a value is not here, it is not decided.
+This file holds the shared modelling rules, the list of released objects and the design sheets for later phases.
 
 For every object: engine tokens, logistics role, Blender geometry, textures, sockets, and a Blender MCP prompt. Grey-box first. Art second. Do not model a pretty hall with the wrong door.
 
 **Related:** [ARCHITECTURE.md](ARCHITECTURE.md) · [ENGINE_TOKENS.md](ENGINE_TOKENS.md) · [NAMING.md](NAMING.md) · [BLENDER.md](BLENDER.md) · [BLENDER_MCP.md](BLENDER_MCP.md) · [ECONOMY.md](ECONOMY.md)
 
 Coordinate system in-game: **X Z ground plane, Y up, metres**. Blender is Z-up internally; export converts (see BLENDER.md). Origins: **ground plane, footprint centre**, unless a vehicle note says otherwise.
+
+---
+
+## Alpha release objects
+
+These objects ship. Their ini files in `workshop/` and the generator in `tools/build_assets.py` are the current values. Where a sheet below differs, it describes an earlier design (rocket as an airplane, transporter-erector wagon, fuel at the pad) and is kept for later phases.
+
+| Object | Engine type | Role |
+|---|---|---|
+| `kosm_rocket_factory` | `$TYPE_PRODUCTION_LINE` + `$SUBTYPE_ROCKET_PARTS` | Builds the body from seven base game materials |
+| `kosm_assembly_center` | `$TYPE_PRODUCTION_LINE` + `$SUBTYPE_ROCKET_ASSEMBLY` | Turns one body into one rocket |
+| `kosm_launch_pad` | `$TYPE_AIRPLANE_PARKING` + `$SUBTYPE_ROCKET_ASSEMBLY` | Raises the rocket on the stand |
+| `kosm_mission_control` | `$TYPE_AIRPLANE_TOWER` + `$SUBTYPE_ROCKET_ASSEMBLY` | Launches it |
+| `kosm_zarya_monument` | `$TYPE_MONUMENT` | Raises loyalty nearby |
+| `kosm_zarya_k1_body` | `$TYPE VEHICLETYPE_RAIL_VAGON` + `$SPACE_ROCKETPART` | 33 m, 22 t, moved by any locomotive |
+| `kosm_zarya_k1` | `$TYPE VEHICLETYPE_RAIL_VAGON` + `$SPACE_ROCKET` | The rocket; uses the body as its visible part |
 
 ---
 

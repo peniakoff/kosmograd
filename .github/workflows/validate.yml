@@ -1,4 +1,4 @@
-name: Validate prototype
+name: Validate mod
 
 on:
   pull_request:
@@ -16,9 +16,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Compile validator
-        run: python -m py_compile tools/validate_workshop.py tools/p0_harness.py tools/obj_to_nmf.py experiments/p0/build_meshes.py
-      - name: Test P0 harness
+      - name: Compile tools
+        run: python -m py_compile tools/validate_workshop.py tools/p0_harness.py tools/obj_to_nmf.py tools/meshkit.py tools/build_assets.py experiments/p0/build_meshes.py
+      - name: Run unit tests
         run: python -m unittest discover -s tests
-      - name: Validate prototype catalog
-        run: python tools/validate_workshop.py --prototype
+      - name: Check draft syntax
+        run: python tools/validate_workshop.py --drafts
+      - name: Check the release items
+        run: python tools/validate_workshop.py

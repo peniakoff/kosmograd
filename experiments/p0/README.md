@@ -85,8 +85,8 @@ locomotive, leave on the pad, launch from the tower.
 entries on the pad and in flight, and names them `<item id>/<folder>`. Sources
 write `{ITEM_ID}` and `stage` fills in the id from the target directory name.
 
-Observations are in `docs/evidence/p0/S10.md`. Still open: making the body in a
-parts plant and delivering it to the hall.
+Observations are in `docs/evidence/p0/S10.md`. Making the body in a
+parts plant and delivering it to the hall is S11.
 
 ```bash
 python tools/p0_harness.py stage --spike S10 --layout split \

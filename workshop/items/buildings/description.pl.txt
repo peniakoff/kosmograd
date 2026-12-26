@@ -1,0 +1,26 @@
+Kosmograd: Sputnik - Budynki (alfa)
+
+Zbuduj własną rakietę i wystrzel ją. Kosmograd dodaje do Workers & Resources: Soviet Republic mały przemysł kosmiczny. Działa bez dodatku Space Program.
+
+Potrzebny jest też drugi element, "Kosmograd: Sputnik - Rakieta". Bez niego fabryka i centrum montażowe nie mają czego budować.
+
+CO ZAWIERA
+- Fabryka rakiet: zamienia stal, aluminium, tworzywa sztuczne, tkaniny, części mechaniczne i elektryczne oraz elektronikę w kadłub rakiety.
+- Centrum montażowe: składa z kadłuba rakietę Zarya-K1.
+- Wyrzutnia: rakieta przyjeżdża koleją i staje pionowo na stanowisku.
+- Centrum kierowania lotem: wydaje polecenie startu. Potrzebuje pracowników z wyższym wykształceniem.
+- Pomnik Zarya-K1: zwiększa lojalność w okolicy.
+
+JAK WYSTRZELIĆ RAKIETĘ
+1. Ustaw fabrykę, centrum montażowe i wyrzutnię wzdłuż jednego toru. Pociąg może przejechać przez wszystkie trzy budynki.
+2. Połącz fabrykę, centrum montażowe i centrum kierowania lotem z mieszkaniami chodnikiem albo dowoź pracowników autobusem.
+3. Dostarcz materiały do fabryki i dodaj do jej planu produkcji "Zarya-K1 Body". W centrum montażowym dodaj do planu "Zarya-K1".
+4. Utwórz linię kolejową: fabryka, centrum montażowe, wyrzutnia. Na przystanku przy wyrzutni ustaw tylko wyładunek. Wystarczy sama lokomotywa, wagony nie są potrzebne.
+5. Gdy rakieta stoi na wyrzutni, a w pracy jest co najmniej dwóch z pięciu dyspozytorów, otwórz centrum kierowania lotem i naciśnij start.
+
+WARTO WIEDZIEĆ
+- Rakieta to duże zlecenie: 250 pracowników potrzebuje kilku dni na każdy etap.
+- To wersja alfa. Modele i tekstury są proste i będą poprawiane.
+- Mod nie zmienia żadnych plików gry.
+
+Sprawdzono w wersji gry 1.2.0.9, bez dodatków.

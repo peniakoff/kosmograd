@@ -16,7 +16,8 @@ A trademark / Workshop search runs before public 1.0 (checklist in [WORKSHOP.md]
 |---|---|---|---|---|
 | Kosmograd | Mod and district | `kosmograd` | Closed towns at Soviet pads | Space City |
 | Sputnik | Chapter / subtitle only | — | 1957 orbital era | The first loop, not the hardware id |
-| Zarya-K1 | Light orbital rocket (airplane) | `kosm_zarya_k1` | R-7 / 8K71 class | Sunrise; K = Kosmograd |
+| Zarya-K1 | Light orbital rocket | `kosm_zarya_k1` | R-7 / 8K71 class | Sunrise; K = Kosmograd |
+| Zarya-K1 Body | Rocket body made in the factory, part of Zarya-K1 | `kosm_zarya_k1_body` | R-7 / 8K71 class | |
 | Zarya-K2 | Medium rocket (P3) | `kosm_zarya_k2` | R-7A / Vostok-era lift | |
 | Bogatyr | Heavy rocket (P3) | `kosm_bogatyr` | N1-inspired silhouette, not a copy | Epic knight |
 | Vestnik-1 | First satellite (cargo vehicle) | `kosm_vestnik_1` | Sputnik 1 | Herald |
@@ -32,14 +33,15 @@ A trademark / Workshop search runs before public 1.0 (checklist in [WORKSHOP.md]
 
 | Display `$NAME_STR` | Folder | Phase |
 |---|---|---|
-| "Kosmograd Rocket Factory" | `kosm_rocket_factory` | P3 candidate |
+| "Kosmograd Rocket Factory" | `kosm_rocket_factory` | Alpha |
 | "Kosmograd Satellite Factory" | `kosm_satellite_factory` | P3 candidate |
-| "Kosmograd Assembly Center" | `kosm_assembly_center` | P1 core |
+| "Kosmograd Assembly Center" | `kosm_assembly_center` | Alpha |
 | "Kosmograd Fuel Refinery" | `kosm_fuel_refinery` | P3 candidate |
-| "Kosmograd Launch Pad" | `kosm_launch_pad` | P1 core |
+| "Kosmograd Launch Pad" | `kosm_launch_pad` | Alpha |
 | "Kosmograd Memorial Plaza" | `kosm_memorial_plaza` | P4 / static reward candidate |
 | "Kosmograd Rail Terminus" | `kosm_rail_terminus` | P4 / S3 fallback candidate |
-| "Kosmograd Mission Control" | `kosm_mission_control` | P3 |
+| "Kosmograd Mission Control" | `kosm_mission_control` | Alpha |
+| "Kosmograd Zarya-K1 Monument" | `kosm_zarya_monument` | Alpha |
 | "Kosmograd Tracking Station" | `kosm_tracking_station` | P3 |
 | "Kosmograd Propellant Storage" | `kosm_propellant_storage` | P3 |
 | "Kosmograd Research Bureau" | `kosm_research_bureau` | P3 |

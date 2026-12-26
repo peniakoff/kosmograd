@@ -1,6 +1,6 @@
 # P0 evidence
 
-These reports are the release record for P0A and S1–S7. S9 and S10 record the single-rocket experiments. `NOT RUN` is deliberate: a fixture is not evidence until it has passed ModelViewer conversion, `verify --no-dlc`, and the observable in-game procedure.
+These reports are the release record for P0A and S1–S7. S9 to S11 record the single-rocket experiments. `NOT RUN` is deliberate: a fixture is not evidence until it has passed ModelViewer conversion, `verify --no-dlc`, and the observable in-game procedure.
 
 Pinned game build: Steam `26953348` (v1.2.0.9). S9 and S10 ran on Windows 11 without the Space Program DLC. Automated checks before that ran on Steam build `23935965`, Fedora Linux 44 (`7.1.10-200.fc44.x86_64`), Blender `5.2.0 LTS`, ModelViewer through Proton 11. World Maps is installed only as a syntax reference; the final run must have it disabled.
 
@@ -29,5 +29,6 @@ Record private save and recording paths locally. Commit only their SHA-256 check
 | [S6](S6.md) | `NOT RUN` | Non-blocking scope gate |
 | [S7](S7.md) | `NOT RUN` | One-item or split packaging required |
 | [S9](S9.md) | `FAIL` | Helicopter rocket as rail cargo; replaced by S10 |
-| [S10](S10.md) | `PASS`, parts step `NOT RUN` | One rocket from hall to orbit |
+| [S10](S10.md) | `PASS` | One rocket from hall to orbit; the parts step moved to S11 |
+| [S11](S11.md) | `RUNNING` | Rocket part from factory to assembly hall |
 | [Decision](DECISION.md) | `NOT MADE` | GO / PIVOT / STOP |

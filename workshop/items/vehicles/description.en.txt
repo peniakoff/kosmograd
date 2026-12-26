@@ -1,0 +1,10 @@
+Kosmograd: Sputnik - Rocket (alpha)
+
+The Zarya-K1 rocket and its body, for the space industry added by "Kosmograd: Sputnik - Buildings". Subscribe to both items. The buildings item explains how to build and launch the rocket.
+
+- Zarya-K1 Body: made in the Rocket Factory, 22 t, 33 m long.
+- Zarya-K1: assembled in the Assembly Center and launched from the Launch Pad.
+
+Works without the Space Program DLC. Does not change any game files.
+
+Tested with game version 1.2.0.9, without DLC.

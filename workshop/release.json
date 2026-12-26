@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "game_build": "26953348",
+  "objects": {
+    "kosm_zarya_monument": {
+      "kind": "building",
+      "source": "buildings/kosm_zarya_monument",
+      "required": [
+        "building.ini",
+        "renderconfig.ini",
+        "model.nmf",
+        "material.mtl",
+        "imagegui.png"
+      ]
+    },
+    "kosm_rocket_factory": {
+      "kind": "building",
+      "source": "buildings/kosm_rocket_factory",
+      "required": [
+        "building.ini",
+        "renderconfig.ini",
+        "model.nmf",
+        "material.mtl",
+        "imagegui.png"
+      ]
+    },
+    "kosm_assembly_center": {
+      "kind": "building",
+      "source": "buildings/kosm_assembly_center",
+      "required": [
+        "building.ini",
+        "renderconfig.ini",
+        "model.nmf",
+        "material.mtl",
+        "imagegui.png"
+      ]
+    },
+    "kosm_launch_pad": {
+      "kind": "building",
+      "source": "buildings/kosm_launch_pad",
+      "required": [
+        "building.ini",
+        "renderconfig.ini",
+        "model.nmf",
+        "material.mtl",
+        "imagegui.png"
+      ]
+    },
+    "kosm_mission_control": {
+      "kind": "building",
+      "source": "buildings/kosm_mission_control",
+      "required": [
+        "building.ini",
+        "renderconfig.ini",
+        "model.nmf",
+        "material.mtl",
+        "imagegui.png"
+      ]
+    },
+    "kosm_zarya_k1": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_k1",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    },
+    "kosm_zarya_k1_body": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_k1_body",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    }
+  },
+  "spikes": {
+    "ALPHA": {
+      "variants": {
+        "primary": {
+          "title": "Kosmograd alpha release set",
+          "objects": [
+            "kosm_zarya_monument",
+            "kosm_rocket_factory",
+            "kosm_assembly_center",
+            "kosm_launch_pad",
+            "kosm_mission_control",
+            "kosm_zarya_k1",
+            "kosm_zarya_k1_body"
+          ]
+        }
+      }
+    }
+  }
+}

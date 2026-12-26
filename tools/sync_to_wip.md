@@ -1,20 +1,28 @@
-# Sync git `workshop/` → Steam WIP
+# Copy the mod into the game
 
-Steam path (Windows typical):
+The game loads unpublished items from:
 
 ```text
 <steam>/steamapps/common/SovietRepublic/media_soviet/workshop_wip/<ITEM_ID>/
 ```
 
-## Steps
+## Once
 
-1. Stop if `workshop/NOT_INSTALLABLE_YET.md` exists and you intend to copy the whole catalog. During P0, select only the disposable object under test.
-2. Create the private WIP item in game once. Keep `<ITEM_ID>` in the Steam-owned folder.
-3. Back up the live `workshopconfig.ini`.
-4. Copy only the selected candidate files. Do not replace `$ITEM_ID`, `$OWNER_ID` or `$ITEM_TYPE`.
-5. Merge only the selected `$OBJECT_*` lines into the Steam file.
-6. Never copy `*.bbox`, `*.fire`, `bbox.bin`, `preview.dds` from git (they should not be in git).
-7. Boot the game twice, inspect the object and record the result against the pinned game build.
-8. After ModelViewer writes `.nmf` / `.mtl` / `.dds`, copy verified binaries back into the matching git asset folder only when they become part of a candidate build.
+1. In the game open Workshop, Your items (WIP), and create two private items: one for buildings, one for vehicles.
+2. Close the game. Each item now has a numbered folder. Keep the numbers out of git.
 
-If `$OBJECT_BUILDING buildings/kosm_…` does not show in-game, flatten: move each asset folder to the WIP root and change tokens to `$OBJECT_BUILDING kosm_rocket_factory`. Record the working form in `docs/DECISIONS.md`.
+## Every build
+
+Close the game first. Replace the two numbers with your own:
+
+```bash
+WIP=<steam>/steamapps/common/SovietRepublic/media_soviet/workshop_wip
+python tools/validate_workshop.py
+python tools/p0_harness.py --manifest workshop/release.json stage --spike ALPHA --layout split --wip $WIP/BUILDINGS --vehicle-wip $WIP/VEHICLES
+python tools/p0_harness.py --manifest workshop/release.json verify --spike ALPHA --wip $WIP/BUILDINGS --no-dlc --game-root <steam>/steamapps/common/SovietRepublic
+python tools/p0_harness.py --manifest workshop/release.json verify --spike ALPHA --wip $WIP/VEHICLES --no-dlc --game-root <steam>/steamapps/common/SovietRepublic
+```
+
+`stage` keeps Steam's own metadata, writes the object list and puts the vehicle item's number into the rocket script. It removes only the objects it staged before.
+
+Buildings that already stand in a save keep their old layout after an ini change. Place them again to test the change.

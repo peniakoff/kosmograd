@@ -4,16 +4,13 @@ End-to-end path for one asset. Same path for a shed and for the launch pad.
 
 ```text
 ASSETS.md row
-    → Blender grey-box (hand or MCP)
-    → OBJ export (BLENDER.md)
-    → ModelViewer .nmf + .mtl + dds
-    → workshop/ folder + building.ini or script.ini copied from vanilla
-    → workshopconfig.ini $OBJECT_* line
-    → validate the minimal candidate
-    → copy only candidate objects into media_soviet/workshop_wip/<id>/
-    → boot game twice (bbox / fire)
-    → place on test map, path vehicles
-    → only then final mesh, same origin
+    → function in tools/build_assets.py (model.nmf or main.nmf, material.mtl, dds)
+    → menu icon with blender/scripts/render_icons.py
+    → building.ini or script.ini written from the matching vanilla type
+    → workshop/release.json and workshop/items/<item>/workshopconfig.ini
+    → python tools/validate_workshop.py
+    → python tools/p0_harness.py stage, then verify
+    → place it on a test map, run vehicles through it
     → git commit, changelog line
 ```
 
@@ -32,23 +29,11 @@ Before writing tokens, copy the entire `building.ini` / `script.ini` of a vanill
 
 ## Workshop config
 
-Steam writes `$ITEM_ID`, `$OWNER_ID`, `$ITEM_TYPE`, `$VISIBILITY`, `$TAGS` when you create a WIP item. We add:
+Steam writes `$ITEM_ID`, `$OWNER_ID`, `$ITEM_TYPE` and `$TAGS` when you create a WIP item. They stay in the live folder. Our part of the file is `workshop/items/<item>/workshopconfig.ini`.
 
-```ini
-$OBJECT_BUILDING buildings/kosm_rocket_factory
-$OBJECT_BUILDING buildings/kosm_satellite_factory
-$OBJECT_BUILDING buildings/kosm_assembly_center
-$OBJECT_BUILDING buildings/kosm_fuel_refinery
-$OBJECT_BUILDING buildings/kosm_launch_pad
-$OBJECT_VEHICLE vehicles/kosm_zarya_k1
-$OBJECT_VEHICLE vehicles/kosm_stage_k1
-$OBJECT_VEHICLE vehicles/kosm_vestnik_1
-$OBJECT_VEHICLE vehicles/kosm_transporter_erector
-```
+Buildings and vehicles are two items with flat paths, for example `$OBJECT_BUILDING kosm_launch_pad`. One item cannot hold both kinds.
 
-The mixed object list and slash paths are hypotheses until S7 passes. If the game ignores slashes, flatten and record the exact working layout.
-
-`$ITEM_TYPE`: create the WIP as a **building** pack (primary) that also lists vehicles, **or** follow whatever the in-game wizard offers for mixed packs. Do not hand-write an ID.
+The rocket script names its body as `{ITEM_ID}/kosm_zarya_k1_body`. The harness replaces `{ITEM_ID}` with the number of the vehicle item while staging.
 
 ## Files the game generates
 
@@ -61,4 +46,4 @@ First load after a new building may show it as unbuildable. Second load is the r
 - Branch per asset or per phase, not per cube tweak if you are solo — but commit every in-game-verified step.
 - `workshop/` is source. `workshop_wip/<id>/` is a deploy target.
 - Changelog is part of the commit, not a release-day essay.
-- Run `python tools/validate_workshop.py --prototype` during P0 and without the flag for a release candidate.
+- Run `python tools/validate_workshop.py`. Add `--drafts` to check only ini syntax, unused concepts included.

@@ -1,0 +1,65 @@
+from __future__ import annotations
+
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import build_assets, meshkit
+
+
+class MeshKitTests(unittest.TestCase):
+    def test_box_faces_point_outward(self) -> None:
+        model = meshkit.Model({"steel": 1.0})
+        model.use("Main")
+        model.box("steel", (-1, 1), (-1, 1), (-1, 1))
+        self.assertEqual(model.triangles(), 12)
+        for corners in model.nodes["Main"]["steel"]:
+            centre = [sum(c[0][k] for c in corners) / 3 for k in range(3)]
+            normal = corners[0][1]
+            self.assertGreater(sum(a * b for a, b in zip(centre, normal)), 0)
+
+    def test_unknown_material_is_rejected(self) -> None:
+        model = meshkit.Model({"steel": 1.0})
+        model.use("Main")
+        with self.assertRaises(KeyError):
+            model.box("gold", (0, 1), (0, 1), (0, 1))
+
+    def test_nmf_lists_only_used_materials(self) -> None:
+        model = meshkit.Model({"steel": 1.0, "glass": 1.0})
+        model.use("Main")
+        model.box("glass", (0, 1), (0, 1), (0, 1))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "model.nmf"
+            self.assertEqual(model.write_nmf(path), ["glass"])
+            data = path.read_bytes()
+        self.assertEqual(struct.unpack_from("<3I", data, 8), (1, 1, len(data)))
+
+
+class ReleaseAssetTests(unittest.TestCase):
+    def test_every_asset_is_within_budget_and_matches_the_repository(self) -> None:
+        for relative, (mesh, builder, budget) in build_assets.ASSETS.items():
+            with self.subTest(relative), tempfile.TemporaryDirectory() as folder:
+                model = builder()
+                self.assertLessEqual(model.triangles(), budget)
+                target = build_assets.WORKSHOP / relative
+                used = model.write_nmf(Path(folder) / mesh)
+                self.assertEqual(len((Path(folder) / mesh).read_bytes()), len((target / mesh).read_bytes()))
+                self.assertEqual(
+                    (target / "material.mtl").read_text(encoding="utf-8"), build_assets.material_file(used)
+                )
+
+    def test_construction_nodes_exist_in_the_mesh(self) -> None:
+        for relative, (_, builder, _) in build_assets.ASSETS.items():
+            ini = build_assets.WORKSHOP / relative / "building.ini"
+            if not ini.is_file():
+                continue
+            nodes = set(builder().nodes)
+            for line in ini.read_text(encoding="utf-8").splitlines():
+                if line.startswith("$COST_WORK_BUILDING_NODE "):
+                    with self.subTest(relative, line=line):
+                        self.assertIn(line.split()[1], nodes)
+
+
+if __name__ == "__main__":
+    unittest.main()
