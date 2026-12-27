@@ -59,14 +59,16 @@ RAIL_TOP = 0.2
 # Zarya-K1. Same outline as the source model in blender/assets/vehicles/.
 # (height above the nozzle plane, radius)
 CORE = [(1.0, 0.0), (1.0, 1.0), (1.6, 1.25), (4.0, 1.3), (19.0, 1.5), (20.5, 1.5)]
-UPPER = [(21.7, 1.1), (21.7, 1.5), (22.0, 1.5), (23.8, 1.45), (24.0, 1.1), (24.8, 1.1), (25.0, 1.3), (28.5, 1.3),
-         (28.6, 1.35), (29.6, 1.27), (30.5, 1.1), (31.3, 0.87), (32.0, 0.6), (32.6, 0.32), (33.0, 0.0)]
+UPPER = [(21.7, 1.1), (21.7, 1.5), (22.0, 1.5), (23.8, 1.45), (24.0, 1.1), (24.8, 1.1), (24.8, 0.0)]
+CAPSULE = [(24.8, 0.0), (24.8, 1.1), (25.0, 1.3), (28.5, 1.3), (28.6, 1.35), (29.6, 1.27), (30.5, 1.1), (31.3, 0.87),
+           (32.0, 0.6), (32.6, 0.32), (33.0, 0.0)]
 BOOSTER = [(1.0, 0.0), (1.0, 1.2), (1.6, 1.3), (4.0, 1.35), (9.0, 1.25), (16.6, 0.63), (19.5, 0.35), (20.0, 0.2),
            (20.2, 0.0)]
 ROCKET_LENGTH = 33.0
 AXIS_HEIGHT = 5.0  # rocket axis above the rail while lying down
-BODY_AXIS = 3.6  # the loose body rests on its fins
-DECK = 1.3  # deck of the road carrier
+STAND_AXIS = -3.2  # where the game puts the rocket axis while it tips it up
+STAND_LIFT = 1.1  # nozzle plane above the origin of the pad
+DECK = 2.35  # deck of the road carrier, above its low cab
 
 Place = Callable[[float, float, float], Vec]
 
@@ -84,27 +86,26 @@ def along_x(x: float, y: float, z: float) -> Place:
     return lambda a, b, h: (x + h, y + a, z - b)
 
 
-def rocket(m: Model, place: Place, *, core: int, booster: int, nozzle: int, detail: bool = True) -> None:
-    core_skin, booster_skin = (0.0, 33.0), (0.0, 20.2)
+def bell(m: Model, place: Place, a: float, b: float, size: float, segments: int, detail: bool) -> None:
+    """Nozzle with its dark inside, opening downward at height 0."""
+    shape = [(0.35, 0.0), (0.0, 0.3), (0.0, 0.33), (0.25, 0.3), (0.55, 0.22), (0.75, 0.15), (1.05, 0.2)]
+    if not detail:
+        shape = [(0.35, 0.0), (0.0, 0.32), (0.6, 0.24), (1.05, 0.2)]
+    low = 1.05 * (1 - size)
+    m.lathe([(low + h * size, r * size) for h, r in shape], segments,
+            lambda p, q, h: place(a + p, b + q, h), "nozzle", smooth=detail)
 
-    def offset(h: float) -> float:
-        return 2.65 if h <= 4.0 else 2.65 - 1.05 * (h - 4.0) / 16.2
 
-    def bell(a: float, b: float, size: float, segments: int) -> None:
-        """Nozzle with its dark inside, opening downward at height 0."""
-        shape = [(0.35, 0.0), (0.0, 0.3), (0.0, 0.33), (0.25, 0.3), (0.55, 0.22), (0.75, 0.15), (1.05, 0.2)]
-        if not detail:
-            shape = [(0.35, 0.0), (0.0, 0.32), (0.6, 0.24), (1.05, 0.2)]
-        low = 1.05 * (1 - size)
-        m.lathe([(low + h * size, r * size) for h, r in shape], segments,
-                lambda p, q, h: place(a + p, b + q, h), "nozzle", smooth=detail)
+def cluster(m: Model, place: Place, a: float, b: float, spread: float, segments: int, detail: bool) -> None:
+    for sa, sb in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        bell(m, place, a + sa * spread, b + sb * spread, 1.0, segments, detail)
 
-    def cluster(a: float, b: float, spread: float) -> None:
-        for sa, sb in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
-            bell(a + sa * spread, b + sb * spread, 1.0, nozzle)
 
-    m.lathe(CORE, core, place, "zarya_core", skin=core_skin, smooth=True)
-    # Open truss between the stages, around the engine bay of the upper one.
+def core_stage(m: Model, place: Place, *, core: int, detail: bool = True) -> None:
+    """Second stage without its engine, up to the joint with the capsule."""
+    skin = (0.0, ROCKET_LENGTH)
+    m.lathe(CORE, core, place, "zarya_core", skin=skin, smooth=True)
+    # Open truss around the engine bay of the upper section.
     m.lathe([(20.5, 1.5), (20.5, 1.05), (21.7, 1.05)], core // 2, place, "dark")
     struts = 12 if detail else 8
     for k in range(struts):
@@ -112,42 +113,135 @@ def rocket(m: Model, place: Place, *, core: int, booster: int, nozzle: int, deta
         ends = [(1.43 * math.cos(a), 1.43 * math.sin(a)) for a in (a0, a1)]
         m.beam("red", place(*ends[0], 20.45), place(*ends[1], 21.75), 0.1)
         m.beam("red", place(*ends[1], 20.45), place(*ends[0], 21.75), 0.1)
-    m.lathe(UPPER, core, place, "zarya_core", skin=core_skin, smooth=True)
-    cluster(0.0, 0.0, 0.42)
+    m.lathe(UPPER, core, place, "zarya_core", skin=skin, smooth=True)
     if detail:
-        for a, b in ((1.02, 0.0), (0.0, 1.02), (-1.02, 0.0), (0.0, -1.02)):
-            bell(a, b, 0.55, 8)  # steering engines
         for side in (-1, 1):
             # Cable ducts on the core, clear of the lettering.
             for h0, h1, r in ((4.2, 11.5, 1.36), (11.5, 18.9, 1.44)):
                 a, b = side * 0.924 * r, side * 0.383 * r
                 m.beam("steel", place(a, b, h0), place(a * 1.06, b * 1.06, h1), 0.2)
-    # Boosters sit on the diagonals, which keeps the lying rocket 7.2 m wide.
+
+
+def core_engine(m: Model, place: Place, *, nozzle: int, detail: bool = True, loose: bool = False) -> None:
+    """Four chambers and four steering engines. ``loose`` adds what the core hides."""
+    cluster(m, place, 0.0, 0.0, 0.42, nozzle, detail)
+    if detail:
+        for a, b in ((1.02, 0.0), (0.0, 1.02), (-1.02, 0.0), (0.0, -1.02)):
+            bell(m, place, a, b, 0.55, 8, detail)
+    if loose:
+        m.lathe([(1.02, 0.0), (1.02, 0.95), (1.14, 0.95), (1.14, 0.0)], 20, place, "steel")
+        m.lathe([(1.14, 0.0), (1.14, 0.3), (1.9, 0.34), (2.0, 0.22), (2.5, 0.22), (2.6, 0.0)], 14, place, "dark")
+        for sa, sb in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            m.pipe("steel", [place(sa * 0.42, sb * 0.42, 1.1), place(sa * 0.48, sb * 0.48, 1.6),
+                             place(sa * 0.2, sb * 0.2, 1.85)], 0.08, 6)
+            m.beam("red", place(sa * 0.62, sb * 0.62, 1.1), place(sa * 0.12, sb * 0.12, 2.35), 0.08)
+
+
+def booster_direction(k: int) -> tuple[float, float]:
+    """Boosters sit on the diagonals, which keeps the lying rocket 7.2 m wide."""
+    return math.cos(math.pi / 4 + k * math.pi / 2), math.sin(math.pi / 4 + k * math.pi / 2)
+
+
+def booster_stage(m: Model, place: Place, k: int, *, booster: int, nozzle: int, detail: bool = True) -> None:
+    """First-stage block number k, in its place beside the core."""
+    ua, ub = booster_direction(k)
+
+    def offset(h: float) -> float:
+        return 2.65 if h <= 4.0 else 2.65 - 1.05 * (h - 4.0) / 16.2
+
+    def spot(d: float, t: float, h: float) -> Vec:
+        """Point at distance d from the rocket axis, t to the side, height h."""
+        return place(ua * d - ub * t, ub * d + ua * t, h)
+
+    m.lathe(BOOSTER, booster, lambda p, q, h: place(ua * offset(h) + p, ub * offset(h) + q, h),
+            "zarya_booster", skin=(0.0, 20.2), smooth=True)
+    cluster(m, place, ua * 2.65, ub * 2.65, 0.4, nozzle, detail)
+    if detail:
+        for t in (-0.95, 0.95):
+            bell(m, place, ua * 2.65 - ub * t, ub * 2.65 + ua * t, 0.5, 8, detail)
+            # Struts that tie the booster to the core.
+            m.beam("steel", spot(1.15, t * 0.3, 4.6), spot(2.0, t, 4.3), 0.13)
+        m.beam("steel", spot(1.3, 0.0, 18.3), spot(1.62, 0.0, 19.4), 0.22)
+        m.beam("steel", spot(3.98, 0.0, 4.2), spot(3.62, 0.0, 9.0), 0.18)
+    outline = [(3.85, 1.0), (5.05, 1.0), (4.85, 2.2), (3.85, 3.6)]
+    sides = [[spot(d, t, h) for d, h in outline] for t in (-0.07, 0.07)]
+    for i in range(4):
+        j = (i + 1) % 4
+        m.poly("steel", [sides[0][i], sides[0][j], sides[1][j], sides[1][i]], two_sided=True)
+    for side_points in sides:
+        m.poly("steel", side_points, two_sided=True)
+
+
+def capsule(m: Model, place: Place, *, core: int) -> None:
+    """Payload fairing."""
+    m.lathe(CAPSULE, core, place, "zarya_core", skin=(0.0, ROCKET_LENGTH), smooth=True)
+
+
+def satellite(m: Model, place: Place) -> None:
+    """Zarya: a polished sphere with four swept antennas, drawn where it flies inside the capsule."""
+    centre, r = 26.6, 0.78
+    ball = [(centre - r * math.cos(math.pi * i / 12), r * math.sin(math.pi * i / 12)) for i in range(13)]
+    ball[0], ball[-1] = (ball[0][0], 0.0), (ball[-1][0], 0.0)
+    m.lathe(ball, 24, place, "steel", smooth=True)
+    m.lathe([(centre - 0.05, 0.77), (centre - 0.05, 0.84), (centre + 0.05, 0.84), (centre + 0.05, 0.77)], 24, place, "dark")
+    m.lathe([(25.4, 0.0), (25.4, 0.5), (25.55, 0.5), (26.05, 0.4)], 16, place, "red")
     for k in range(4):
-        ua, ub = math.cos(math.pi / 4 + k * math.pi / 2), math.sin(math.pi / 4 + k * math.pi / 2)
-        m.lathe(BOOSTER, booster,
-                lambda p, q, h, ua=ua, ub=ub: place(ua * offset(h) + p, ub * offset(h) + q, h),
-                "zarya_booster", skin=booster_skin, smooth=True)
-        cluster(ua * 2.65, ub * 2.65, 0.4)
+        ua, ub = booster_direction(k)
+        m.lathe([(-0.16, 0.0), (-0.16, 0.12), (0.16, 0.09), (0.16, 0.0)], 8,
+                lambda p, q, h, ua=ua, ub=ub: place(ua * 0.62 + p, ub * 0.62 + q, centre + 0.52 + h), "dark")
+        m.pipe("steel", [place(ua * 0.62, ub * 0.62, centre + 0.6), place(ua * 0.98, ub * 0.98, 29.4)], 0.025, 5)
 
-        def spot(d: float, t: float, h: float, ua: float = ua, ub: float = ub) -> Vec:
-            """Point at distance d from the axis, t to the side, height h."""
-            return place(ua * d - ub * t, ub * d + ua * t, h)
 
-        if detail:
-            for t in (-0.95, 0.95):
-                bell(ua * 2.65 - ub * t, ub * 2.65 + ua * t, 0.5, 8)
-                # Struts that tie the booster to the core.
-                m.beam("steel", spot(1.15, t * 0.3, 4.6), spot(2.0, t, 4.3), 0.13)
-            m.beam("steel", spot(1.3, 0.0, 18.3), spot(1.62, 0.0, 19.4), 0.22)
-            m.beam("steel", spot(3.98, 0.0, 4.2), spot(3.62, 0.0, 9.0), 0.18)
-        outline = [(3.85, 1.0), (5.05, 1.0), (4.85, 2.2), (3.85, 3.6)]
-        sides = [[spot(d, t, h) for d, h in outline] for t in (-0.07, 0.07)]
-        for i in range(4):
-            j = (i + 1) % 4
-            m.poly("steel", [sides[0][i], sides[0][j], sides[1][j], sides[1][i]], two_sided=True)
-        for side_points in sides:
-            m.poly("steel", side_points, two_sided=True)
+def rocket(m: Model, place: Place, *, core: int, booster: int, nozzle: int, detail: bool = True) -> None:
+    core_stage(m, place, core=core, detail=detail)
+    core_engine(m, place, nozzle=nozzle, detail=detail)
+    capsule(m, place, core=core)
+    for k in range(4):
+        booster_stage(m, place, k, booster=booster, nozzle=nozzle, detail=detail)
+
+
+# Part -> (what it draws, sideways centre while lying, height that lies at its middle).
+# The game needs every one of them in the hall before it assembles the rocket.
+PARTS: dict[str, tuple[Callable[[Model, Place], None], float, float]] = {
+    "kosm_zarya_k1_body": (lambda m, p: core_stage(m, p, core=36), 0.0, 12.9),
+    "kosm_zarya_k1_engine": (lambda m, p: core_engine(m, p, nozzle=14, loose=True), 0.0, 1.3),
+    "kosm_zarya_k1_capsule": (lambda m, p: capsule(m, p, core=36), 0.0, 28.9),
+    "kosm_zarya_satellite": (satellite, 0.0, 27.4),
+    **{f"kosm_zarya_k1_booster_{letter}": (
+        lambda m, p, k=k: booster_stage(m, p, k, booster=24, nozzle=12),
+        round(2.65 * booster_direction(k)[0], 2), 10.1) for k, letter in enumerate("bvgd")},
+}
+
+
+def part_ground(name: str) -> float:
+    """Height of the rocket axis above the ground when the loose part lies on it."""
+    draw, side, middle = PARTS[name]
+    m = Model(TILES)
+    m.use("Part")
+    draw(m, lambda a, b, h: (a - side, -b, h - middle))
+    lowest = min(corner[0][1] for faces in m.nodes["Part"].values() for face in faces for corner in face)
+    return round(-lowest, 2)
+
+
+def part_model(name: str) -> Model:
+    draw, side, middle = PARTS[name]
+    axis = part_ground(name)
+    m = Model(TILES)
+    m.use("Part")
+    draw(m, lambda a, b, h: (a - side, axis - b, h - middle))
+    return m
+
+
+def part_point(name: str, a: float, b: float, h: float) -> Vec:
+    """Point of the rocket in the coordinates of a loose part, for its flames."""
+    _, side, middle = PARTS[name]
+    return tuple(round(v, 2) + 0.0 for v in (a - side, part_ground(name) - b, h - middle))  # type: ignore[return-value]
+
+
+def part_offset(name: str) -> Vec:
+    """Offset under $ROCKET_PART that puts the part in its place on the pad."""
+    _, side, middle = PARTS[name]
+    return tuple(round(v, 2) + 0.0 for v in (side, STAND_AXIS - part_ground(name), STAND_LIFT + middle))  # type: ignore[return-value]
 
 
 def cradle(m: Model) -> None:
@@ -188,25 +282,32 @@ def wheel(m: Model, x: float, y: float, z: float, radius: float, width: float) -
 
 
 def body_carrier() -> Model:
-    """Low heavy truck for the rocket body. The front is +Z, the body lies above the cab.
+    """Heavy truck for one rocket part. The front is +Z.
 
-    The smallest base game depot takes vehicles up to about 17 m, so the body
-    hangs over both ends. script.ini draws it 2 m forward of the truck.
+    The smallest base game depot takes vehicles up to about 17 m, so the 24 m
+    core stage hangs over both ends, above a low cab.
     """
     m = Model(TILES)
     m.use("Chassis")
-    m.box("steel", (-1.5, 1.5), (0.95, DECK), (-8.4, 4.6))
+    m.box("steel", (-1.5, 1.5), (2.1, DECK), (-8.4, 4.8))
+    m.box("steel", (-1.4, 1.4), (0.95, 1.2), (-8.4, 4.8))
     for x in (-1.0, 1.0):
         m.box("dark", (x - 0.2, x + 0.2), (0.6, 0.95), (-8.4, 8.0))
-    m.box("hazard", (-1.55, 1.55), (0.85, 1.35), (-8.5, -8.4))
-    # Saddles end just inside the hull above them.
-    for z, half, top in ((-7.6, 2.1, 1.95), (-2.0, 1.8, 2.35), (2.2, 0.9, 3.45)):
-        m.box("steel_red", (-half, half), (DECK, top), (z - 0.25, z + 0.25))
+    m.box("hazard", (-1.55, 1.55), (2.0, DECK), (-8.5, -8.4))
+    m.box("hazard", (-1.55, 1.55), (0.7, 1.1), (-8.5, -8.4))
+    # Truss that carries the deck.
+    for x in (-1.3, 1.3):
+        for i in range(6):
+            z = -8.2 + i * 2.14
+            m.beam("steel_red", (x, 1.15, z), (x, 2.15, z), 0.16)
+            m.beam("steel_red", (x, 1.15, z), (x, 2.15, z + 2.14), 0.12)
+    for x in (-0.55, 0.55):
+        m.box("lagging", (x - 0.35, x + 0.35), (1.2, 1.9), (0.4, 3.6))
     m.use("Cab")
-    m.box("steel_red", (-1.45, 1.45), (0.7, 1.9), (5.0, 8.2))
-    m.box("glass", (-1.35, 1.35), (1.9, 2.75), (5.8, 8.1))
-    m.box("steel_red", (-1.4, 1.4), (2.75, 2.9), (5.7, 8.15))
-    m.box("dark", (-1.4, 1.4), (1.9, 2.6), (5.0, 5.6))
+    m.box("steel_red", (-1.45, 1.45), (0.7, 1.45), (5.0, 8.2))
+    m.box("glass", (-1.38, 1.38), (1.45, 2.05), (5.6, 8.1))
+    m.box("steel_red", (-1.42, 1.42), (2.05, 2.2), (5.0, 8.15))
+    m.box("dark", (-1.4, 1.4), (1.45, 2.05), (5.0, 5.6))
     m.box("hazard", (-1.45, 1.45), (0.55, 0.95), (8.2, 8.35))
     m.use("Wheels")
     for z in (-7.6, -6.3, -5.0, -3.7, 0.6, 1.9, 3.9, 7.0):
@@ -215,13 +316,12 @@ def body_carrier() -> Model:
     return m
 
 
-def rocket_vehicle(*, on_wagon: bool) -> Model:
+def rocket_vehicle() -> Model:
+    """The assembled rocket on its rail bed."""
     m = Model(TILES)
     m.use("Rocket")
-    axis = AXIS_HEIGHT if on_wagon else BODY_AXIS
-    rocket(m, lying(axis, -ROCKET_LENGTH / 2), core=36, booster=24, nozzle=12)
-    if on_wagon:
-        cradle(m)
+    rocket(m, lying(AXIS_HEIGHT, -ROCKET_LENGTH / 2), core=36, booster=24, nozzle=12)
+    cradle(m)
     return m
 
 
@@ -666,8 +766,8 @@ ASSETS: dict[str, tuple[str, Callable[[], Model], int]] = {
     "buildings/kosm_assembly_center": ("model.nmf", assembly_center, 8000),
     "buildings/kosm_launch_pad": ("model.nmf", launch_pad, 8000),
     "buildings/kosm_mission_control": ("model.nmf", mission_control, 5000),
-    "vehicles/kosm_zarya_k1": ("main.nmf", lambda: rocket_vehicle(on_wagon=True), 10000),
-    "vehicles/kosm_zarya_k1_body": ("main.nmf", lambda: rocket_vehicle(on_wagon=False), 10000),
+    "vehicles/kosm_zarya_k1": ("main.nmf", rocket_vehicle, 10000),
+    **{f"vehicles/{name}": ("main.nmf", lambda name=name: part_model(name), 3500) for name in PARTS},
     "vehicles/kosm_body_carrier": ("main.nmf", body_carrier, 3000),
 }
 

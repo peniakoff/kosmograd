@@ -75,6 +75,69 @@
         "material.mtl"
       ]
     },
+    "kosm_zarya_k1_engine": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_k1_engine",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    },
+    "kosm_zarya_k1_capsule": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_k1_capsule",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    },
+    "kosm_zarya_satellite": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_satellite",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    },
+    "kosm_zarya_k1_booster_b": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_k1_booster_b",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    },
+    "kosm_zarya_k1_booster_v": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_k1_booster_v",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    },
+    "kosm_zarya_k1_booster_g": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_k1_booster_g",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    },
+    "kosm_zarya_k1_booster_d": {
+      "kind": "vehicle",
+      "source": "vehicles/kosm_zarya_k1_booster_d",
+      "required": [
+        "script.ini",
+        "main.nmf",
+        "material.mtl"
+      ]
+    },
     "kosm_body_carrier": {
       "kind": "vehicle",
       "source": "vehicles/kosm_body_carrier",
@@ -98,6 +161,13 @@
             "kosm_mission_control",
             "kosm_zarya_k1",
             "kosm_zarya_k1_body",
+            "kosm_zarya_k1_engine",
+            "kosm_zarya_k1_capsule",
+            "kosm_zarya_satellite",
+            "kosm_zarya_k1_booster_b",
+            "kosm_zarya_k1_booster_v",
+            "kosm_zarya_k1_booster_g",
+            "kosm_zarya_k1_booster_d",
             "kosm_body_carrier"
           ]
         }

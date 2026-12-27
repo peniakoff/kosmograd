@@ -71,6 +71,28 @@ class ReleaseAssetTests(unittest.TestCase):
                         if line.startswith("$TEXTURE_MTL"):
                             self.assertTrue((target / line.split()[-1]).is_file(), line)
 
+    def test_rocket_recipe_puts_every_part_in_its_place(self) -> None:
+        """script.ini must list each part once, with the offset its mesh was cut for."""
+        lines = (build_assets.WORKSHOP / "vehicles/kosm_zarya_k1/script.ini").read_text(encoding="utf-8").splitlines()
+        recipe = {line.split("/")[-1]: tuple(map(float, lines[i + 1].split()))
+                  for i, line in enumerate(lines) if line.startswith("$ROCKET_PART ")}
+        self.assertEqual(sum(line.startswith("$ROCKET_PART ") for line in lines), len(build_assets.PARTS))
+        self.assertEqual(recipe, {name: build_assets.part_offset(name) for name in build_assets.PARTS})
+
+    def test_parts_rest_on_the_ground_and_add_up_to_the_rocket(self) -> None:
+        def weight(name: str) -> float:
+            text = (build_assets.WORKSHOP / "vehicles" / name / "script.ini").read_text(encoding="utf-8")
+            return float(text.split("$MOVEMENT_EMPTY_WEIGHT")[1].split()[0])
+
+        for name in build_assets.PARTS:
+            with self.subTest(name):
+                faces = [face for mesh in build_assets.part_model(name).nodes["Part"].values() for face in mesh]
+                self.assertAlmostEqual(min(corner[0][1] for face in faces for corner in face), 0.0, delta=0.01)
+        self.assertEqual(sum(map(weight, build_assets.PARTS)), weight("kosm_zarya_k1"))
+        carrier = (build_assets.WORKSHOP / "vehicles/kosm_body_carrier/script.ini").read_text(encoding="utf-8")
+        capacity = float(carrier.split("$RESOURCE_CAPACITY")[1].split()[0])
+        self.assertGreaterEqual(capacity, max(map(weight, build_assets.PARTS)))
+
     def test_construction_nodes_exist_in_the_mesh(self) -> None:
         for relative, (_, builder, _) in build_assets.ASSETS.items():
             ini = build_assets.WORKSHOP / relative / "building.ini"
