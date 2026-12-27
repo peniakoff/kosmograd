@@ -10,7 +10,7 @@ Format: keep a human-readable list. Breaking save changes go in **bold** at the 
 - Added `tools/build_assets.py`, which generates release models, textures and menu pictures from code, and `workshop/release.json`, which lists what ships.
 - Split the mod into two Workshop items, buildings and vehicles, with Polish and English descriptions.
 - Lengthened the Assembly Center track to 60 m, so that locomotives longer than 13 m can take the rocket.
-- Tested the rocket mechanism in game version 1.2.0.9 (reports S9 to S11), including a new map with only the release items.
+- Tested the rocket mechanism in game version 1.2.0.9 (reports S9 to S11), including a new map with only the release items, where a factory-built Zarya-K1 reached a 200 km orbit.
 
 Earlier work on the first, airplane-based design:
 
