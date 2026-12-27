@@ -45,4 +45,4 @@ Crewed flight uses **passengers**, not a new "crew" resource. Training center is
 
 ## Failure
 
-The loop is deterministic: inputs, staff and transport give a launch. Random failure is out of scope for the v1 line.
+The game gives every rocket a failure chance, shown as "Expected failure" in the rocket window (51% for the test rocket). A launch can therefore fail. The game lowers the chance with a rocket testing facility, which the alpha does not have. The mod adds no other random events.

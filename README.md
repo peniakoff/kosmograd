@@ -93,7 +93,7 @@ All of it is free. There is no custom engine plugin.
 
 ## Current status
 
-Pre-alpha. The five buildings and the rocket load in game version 1.2.0.9. The factory makes the body, and a test rocket has flown from hall to orbit. One step is still open: the assembly hall does not yet accept the delivered body ([S11](docs/evidence/p0/S11.md)). Test results are in [docs/evidence/p0/](docs/evidence/p0/README.md). Models and textures are simple and will be replaced in the next version. Nothing has been published on Steam yet.
+Pre-alpha. The five buildings and the rocket load in game version 1.2.0.9. The factory makes the body, and the whole loop works with a test rocket: body from the factory, truck, hall, locomotive, pad, orbit ([S11](docs/evidence/p0/S11.md)). The same run with the Zarya-K1 models is still open. Test results are in [docs/evidence/p0/](docs/evidence/p0/README.md). Models and textures are simple and will be replaced in the next version. Nothing has been published on Steam yet.
 
 ## References
 

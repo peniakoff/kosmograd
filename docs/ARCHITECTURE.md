@@ -37,7 +37,7 @@ kosm_mission_control    launches it
 4. **The rocket names its body** in `$ROCKET_PART`. That makes the body a required input and also the model the player sees on the pad and in flight.
 5. **The rocket is a rail vehicle** (`VEHICLETYPE_RAIL_VAGON`). A locomotive on a line couples it directly; there is no transport wagon.
 6. **The pad** is an aircraft parking area with the rocket subtype. The train unloads on a side track.
-7. **Mission control** needs university-educated dispatchers. Two of the five are enough to launch.
+7. **Mission control** needs university-educated dispatchers. Four of five were enough in every test; two were enough in S10 but too few in S11.
 
 The factory, the assembly center and the pad let trains drive through. The factory and the assembly center also have a road connection for the carrier and for material deliveries.
 
@@ -49,7 +49,7 @@ Do not hand-author ruble costs. Start with copied `$COST_WORK` phases and `$COST
 
 ## What we do not script
 
-There is no mission duration, countdown UI or success roll. Staffing, materials, rail transport and the launch are the mission. Random failure is out of scope for the v1 line.
+There is no mission duration or countdown UI. Staffing, materials, transport and the launch are the mission. The game itself gives each rocket a failure chance, shown as "Expected failure" in the rocket window; the mod does not add a second roll. A testing facility (`$TYPE_ROCKET_TESTING`), which the game uses to lower that chance, is not part of the alpha.
 
 ## File layout inside a Workshop item
 

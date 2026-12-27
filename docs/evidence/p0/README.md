@@ -30,5 +30,5 @@ Record private save and recording paths locally. Commit only their SHA-256 check
 | [S7](S7.md) | `NOT RUN` | One-item or split packaging required |
 | [S9](S9.md) | `FAIL` | Helicopter rocket as rail cargo; replaced by S10 |
 | [S10](S10.md) | `PASS` | One rocket from hall to orbit; the parts step moved to S11 |
-| [S11](S11.md) | `RUNNING` | Rocket part from factory to assembly hall |
+| [S11](S11.md) | `PASS` | Rocket part from factory to hall, then the assembled rocket to orbit |
 | [Decision](DECISION.md) | `NOT MADE` | GO / PIVOT / STOP |
