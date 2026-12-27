@@ -13,6 +13,7 @@ Format: keep a human-readable list. Breaking save changes go in **bold** at the 
 - Tested the rocket mechanism in game version 1.2.0.9 (reports S9 to S11), including a new map with only the release items, where a factory-built Zarya-K1 reached a 200 km orbit.
 - Fixed a clean install listing every object twice.
 - Found the cause of a crash in flight: a base-game fault without the Space Program DLC. The item description now gives the workaround.
+- Completed the loop test script three times and removed the release blocker file. The items stay private.
 
 Earlier work on the first, airplane-based design:
 

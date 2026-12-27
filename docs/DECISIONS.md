@@ -115,4 +115,4 @@ S1 to S8 belong to the airplane design and were not run in game. S9 to S11 repla
 | S10 Native rocket, hall to orbit | 2026-12-26 | PASS | Basis of the release models |
 | S11 Rocket part from factory to hall | 2026-12-26 | body delivered by road | Body carrier added to the release |
 
-**P0 decision:** see [DECISION.md](evidence/p0/DECISION.md).
+**P0 decision:** `GO` (single-rocket design), see [DECISION.md](evidence/p0/DECISION.md).
