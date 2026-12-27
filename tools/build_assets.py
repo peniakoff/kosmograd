@@ -419,7 +419,7 @@ def floodlight(m: Model, x: float, z: float, top: float) -> None:
 
 
 def support_arm(m: Model, dx: int, dz: int) -> None:
-    """Truss arm that holds the rocket and swings outward at launch.
+    """Truss arm that holds the rocket. It does not move at launch.
 
     The game turns the rocket on its own, so the arm stays clear of the boosters
     and fins at every angle.
