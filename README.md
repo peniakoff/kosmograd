@@ -93,7 +93,7 @@ All of it is free. There is no custom engine plugin.
 
 ## Current status
 
-Pre-alpha. The five buildings and the rocket load in game version 1.2.0.9. The factory makes the body, and the whole loop works with a test rocket: body from the factory, truck, hall, locomotive, pad, orbit ([S11](docs/evidence/p0/S11.md)). With the Zarya-K1 models the loop works up to the launch, and the Zarya-K1 body reached orbit on a test rocket; the factory-built one has only drawn the game's random failure so far. Test results are in [docs/evidence/p0/](docs/evidence/p0/README.md). Models and textures are simple and will be replaced in the next version. Nothing has been published on Steam yet.
+Pre-alpha. The five buildings and the rocket load in game version 1.2.0.9. The factory makes the body, and the whole loop works with a test rocket: body from the factory, truck, hall, locomotive, pad, orbit ([S11](docs/evidence/p0/S11.md)). With the Zarya-K1 models the loop works up to the launch, also on a new map with only the release items. The Zarya-K1 body reached orbit on a test rocket; the factory-built Zarya-K1 has a failure chance of about 50% and has not reached orbit in our launches so far. Test results are in [docs/evidence/p0/](docs/evidence/p0/README.md). Models and textures are simple and will be replaced in the next version. Nothing has been published on Steam yet.
 
 ## References
 
