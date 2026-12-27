@@ -104,6 +104,18 @@ There is no scripted mission-duration payout, per-launch loyalty pulse or custom
 
 **Consequences.** The airplane design and the transporter-erector are not part of the release. Separate stages, a satellite and a fuel refinery stay as later ideas.
 
+## Decision 11 — The rocket is assembled from eight parts
+
+**Date.** 2026-12-27.
+
+**Why.** In Decision 10 one truck carried a complete rocket body, and the assembly center had nothing to assemble. The owner asked for real assembly: the engine, the stages, the capsule and the satellite come by truck and become a rocket in the hall.
+
+**Decision.** The factory builds four first-stage boosters, the second-stage core, its engine, the capsule and the satellite as separate vehicles. `kosm_zarya_k1` lists all of them with `$ROCKET_PART`. The base game's own campaign describes its Sputnik rocket in the same way. The total mass stays 22 t.
+
+**Boosters.** They are four different vehicles. One shared model would need a turn per booster, and no token for that is known.
+
+**Consequences.** The first alpha's `kosm_zarya_k1_body` keeps its folder name and becomes the core, so saves that contain it can still find the vehicle. Every part has its own failure chance, so the launch risk may change. Stage separation in flight and the behavior of several parts must be checked in the game.
+
 ## P0 decision and spike results
 
 S1 to S8 belong to the airplane design and were not run in game. S9 to S11 replaced them. Reports are in [evidence/p0](evidence/p0/README.md).

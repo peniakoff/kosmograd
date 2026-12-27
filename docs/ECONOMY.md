@@ -74,7 +74,7 @@ Slow on purpose. The first satellite is an event.
 | `aluminium` | 4 |
 | `mcomponents` | 3.2 |
 
-One "stage set" cargo vehicle stands in for the cluster of boosters + core. We do not ship four separate strap-on vehicles.
+This table is from the first design. The release ships every booster, the core, its engine, the capsule and the satellite as separate parts (Decision 11); together they weigh 22 t, and the game derives the materials from the mass of each part.
 
 ### Fuel refinery — 1.0 t fuel per day at 100% staff (30 workers)
 

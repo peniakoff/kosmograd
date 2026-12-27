@@ -20,10 +20,10 @@ Read [ASSETS.md](ASSETS.md) for the list of objects and [ENGINE_TOKENS.md](ENGIN
 seven base game materials
         │
         ▼
-kosm_rocket_factory     builds kosm_zarya_k1_body
-        │  kosm_body_carrier on the road
+kosm_rocket_factory     builds the eight parts of Zarya-K1
+        │  kosm_body_carrier on the road, one part at a time
         ▼
-kosm_assembly_center    body + labour → kosm_zarya_k1
+kosm_assembly_center    eight parts + labour → kosm_zarya_k1
         │  train
         ▼
 kosm_launch_pad         the rocket stands upright
@@ -31,10 +31,10 @@ kosm_launch_pad         the rocket stands upright
 kosm_mission_control    launches it
 ```
 
-1. **The body travels as cargo.** It is a `VEHICLETYPE_ROAD` vehicle without an engine. The truck `kosm_body_carrier` loads it because of `$RESOURCE_ALLOW_ONLY vehicles`. The player must pick the body as the cargo type at both stops; "any material" does not cover it.
-2. **The factory** is a production line for rocket parts. The game works out the material bill from the mass of the body.
-3. **The assembly center** is a production line for rockets. It needs labour and one body, which the carrier unloads into its vehicle storage ([S11](evidence/p0/S11.md)).
-4. **The rocket names its body** in `$ROCKET_PART`. That makes the body a required input and also the model the player sees on the pad and in flight.
+1. **The parts travel as cargo.** Each is a `VEHICLETYPE_ROAD` vehicle without an engine. The truck `kosm_body_carrier` loads them because of `$RESOURCE_ALLOW_ONLY vehicles`. The player must pick the part as the cargo type at both stops; "any material" does not cover it.
+2. **The factory** is a production line for rocket parts. The game works out the material bill from the mass of each part.
+3. **The assembly center** is a production line for rockets. It needs labour and one of each part, which the carriers unload into its vehicle storage ([S11](evidence/p0/S11.md)).
+4. **The rocket names its parts**, one `$ROCKET_PART` entry each. That makes them required inputs and also the models the player sees on the pad and in flight. The offsets come from `part_offset()` in `tools/build_assets.py`, and a test compares them with the ini file.
 5. **The rocket is a rail vehicle** (`VEHICLETYPE_RAIL_VAGON`). A locomotive on a line couples it directly; there is no transport wagon.
 6. **The pad** is an aircraft parking area with the rocket subtype. The train unloads on a side track.
 7. **Mission control** needs university-educated dispatchers. Four of five were enough in every test; two were enough in S10 but too few in S11.

@@ -5,8 +5,8 @@ Build your own rocket and launch it. Kosmograd adds a small space industry to Wo
 You also need the second item, "Kosmograd: Sputnik - Rocket". Without it the factory and the assembly center have nothing to build.
 
 WHAT IS INCLUDED
-- Rocket Factory: turns steel, aluminium, plastics, fabric, mechanical and electric components and electronics into a rocket body.
-- Assembly Center: assembles the Zarya-K1 rocket from the body.
+- Rocket Factory: turns steel, aluminium, plastics, fabric, mechanical and electric components and electronics into the parts of a rocket.
+- Assembly Center: assembles the Zarya-K1 rocket from eight delivered parts.
 - Launch Pad: the rocket arrives by rail and is raised on the stand.
 - Mission Control: launches the rocket. It needs university-educated workers.
 - Zarya-K1 Monument: raises loyalty nearby.
@@ -14,14 +14,14 @@ WHAT IS INCLUDED
 HOW TO LAUNCH A ROCKET
 1. Connect the factory and the assembly center by road. Connect the assembly center and the launch pad by rail.
 2. Connect the factory, the assembly center and mission control to homes with footpaths, or bring workers by bus.
-3. Deliver materials to the factory and add "Zarya-K1 Body" to its production plan. Add "Zarya-K1" to the plan of the assembly center.
-4. Buy the "Zarya-K1 Body Carrier" in a road vehicle depot. Give it two stops: load in the factory, unload in the assembly center. IMPORTANT: at both stops open the vehicle type window (small truck icon), tick workshop items and choose "Zarya-K1 Body". The setting "any material" does not load rocket parts. Leave "wait until loaded" off, because the truck then keeps waiting with the body on board.
+3. Deliver materials to the factory and add all eight parts to its production plan: "Zarya-K1 Stage 1 Booster B", "V", "G" and "D", "Zarya-K1 Stage 2 Core", "Zarya-K1 Core Engine", "Zarya-K1 Payload Capsule" and "Zarya Satellite". One rocket needs one of each. Add "Zarya-K1" to the plan of the assembly center.
+4. Buy "Zarya-K1 Parts Carrier" trucks in a road vehicle depot. Give each one two stops: load in the factory, unload in the assembly center. IMPORTANT: at both stops open the vehicle type window (small truck icon), tick workshop items and choose the part that this truck carries. The setting "any material" does not load rocket parts. Leave "wait until loaded" off, because the truck then keeps waiting with the part on board. Assembly starts when all eight parts are in the assembly center.
 5. Send a locomotive from the assembly center to the launch pad. At the assembly center set "load", keep "any material" and tick "wait until loaded". Do not tick "Trains" there, because the locomotive then leaves without the rocket. At the launch pad set "unload" only. You do not need wagons. The locomotive and the rocket (33 m) must fit together on the assembly center track (62 m), so use a single locomotive.
 6. When the rocket stands on the pad and mission control has enough dispatchers (four of five worked in our tests, two were sometimes too few), open mission control and press launch. Dispatchers need higher education and walk to work, so build housing close by. The game gives every rocket a failure chance, shown in the rocket window, so a launch can fail.
 7. If you do not own the Space Program DLC, save before the launch and switch off the camera that follows the rocket (the crossed-out eye in the top right corner) right after the launch, within a few seconds. The game can crash about 4 km up when it tries to show the Earth and the Moon from the DLC. The flight continues without the camera.
 
 GOOD TO KNOW
-- The rocket is a large order: 250 workers need several days for each stage.
+- The rocket is a large order: 250 workers need several days for the parts and several more for the assembly.
 - This is an alpha. Models and textures are simple and will be improved.
 - The mod does not change any game files.
 

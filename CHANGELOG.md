@@ -4,9 +4,10 @@ Format: keep a human-readable list. Breaking save changes go in **bold** at the 
 
 ## Unreleased
 
+- **Zarya-K1 is now assembled from eight parts instead of one body: four boosters, the core stage, its engine, the capsule and the Zarya satellite. In older saves the finished body becomes the core stage, and the factory plan and truck stops need the new parts (not checked in the game yet).**
 - Rebuilt the mod around the rocket types of the base game. One rocket goes from the factory to the launch; no DLC is needed.
 - Added five buildings: Rocket Factory, Assembly Center, Launch Pad, Mission Control and the Zarya monument.
-- Added three vehicles: Zarya-K1, Zarya-K1 Body and Zarya-K1 Body Carrier.
+- Added the Zarya-K1 rocket, its parts and the Zarya-K1 Parts Carrier truck.
 - Added `tools/build_assets.py`, which generates release models, textures and menu pictures from code, and `workshop/release.json`, which lists what ships.
 - Split the mod into two Workshop items, buildings and vehicles, with Polish and English descriptions.
 - Lengthened the Assembly Center track to 60 m, so that locomotives longer than 13 m can take the rocket.

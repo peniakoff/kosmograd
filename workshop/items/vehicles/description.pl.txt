@@ -1,9 +1,13 @@
 Kosmograd: Sputnik - Rakieta (alfa)
 
-Rakieta Zarya-K1, jej kadłub i ciężarówka do jego przewozu, przeznaczone dla przemysłu kosmicznego z "Kosmograd: Sputnik - Budynki". Zasubskrybuj oba elementy. Opis budynków wyjaśnia, jak zbudować i wystrzelić rakietę.
+Rakieta Zarya-K1, jej części i ciężarówka do ich przewozu, przeznaczone dla przemysłu kosmicznego z "Kosmograd: Sputnik - Budynki". Zasubskrybuj oba elementy. Opis budynków wyjaśnia, jak zbudować i wystrzelić rakietę.
 
-- Zarya-K1 Body (kadłub): powstaje w fabryce rakiet, 22 t, 33 m długości.
-- Zarya-K1 Body Carrier (ciężarówka): wozi kadłub z fabryki do centrum montażowego.
+- Zarya-K1 Stage 1 Booster B, V, G i D: cztery bloki boczne pierwszego stopnia, po 3 t.
+- Zarya-K1 Stage 2 Core: blok centralny, czyli drugi stopień, 5 t, 24 m długości.
+- Zarya-K1 Core Engine: silnik drugiego stopnia, 2 t.
+- Zarya-K1 Payload Capsule: kapsuła osłaniająca satelitę, 2 t.
+- Zarya Satellite: satelita, 1 t.
+- Zarya-K1 Parts Carrier: ciężarówka, która wozi części z fabryki do centrum montażowego.
 - Zarya-K1: składana w centrum montażowym, startuje z wyrzutni.
 
 Działa bez dodatku Space Program. Nie zmienia żadnych plików gry.

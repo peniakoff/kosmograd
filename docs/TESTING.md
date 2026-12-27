@@ -70,12 +70,12 @@ Do not record `PARTIAL` as architecture approval. Split an ambiguous result into
 1. Load the technical save with only the two Kosmograd items active.
 2. Join the assembly center and the launch pad by rail, and the factory, the assembly center and a road depot by road. Connect the buildings and mission control to housing by footpaths.
 3. Deliver the seven materials to the factory. Remove one and check that production stops, then restore it.
-4. Add "Zarya-K1 Body" to the factory plan and "Zarya-K1" to the assembly center plan.
-5. Send a Zarya-K1 Body Carrier from the factory to the assembly center with "Zarya-K1 Body" picked at both stops and "wait until loaded" off. Run a locomotive from the assembly center to the pad with "any material" and "wait until loaded".
-6. Check that the body is left in the assembly center and that assembly starts.
+4. Add all eight parts to the factory plan and "Zarya-K1" to the assembly center plan.
+5. Send Zarya-K1 Parts Carriers from the factory to the assembly center, each with one part picked at both stops and "wait until loaded" off. Run a locomotive from the assembly center to the pad with "any material" and "wait until loaded".
+6. Check that the parts are left in the assembly center, that assembly waits while one is missing and starts when all eight are there.
 7. Check that the finished rocket stands upright on the pad.
 8. Launch from mission control. Check flame, smoke, sound and the satellite count.
-9. Save, reload and check for a stranded or duplicated body or rocket.
+9. Save, reload and check for a stranded or duplicated part or rocket.
 10. Check `log.html` for lines that mention `kosm_`.
 11. Repeat the sequence twice more.
 
@@ -84,8 +84,8 @@ Any failed repetition blocks P1 exit.
 ## Pathing hunts
 
 - A long train at the factory and the assembly center.
-- The tightest curve the 33 m body passes.
-- Two bodies on the line at once.
+- The tightest curve the 24 m core passes.
+- Several parts on the road at once.
 - Save while the rocket is in the assembly center, on the train, on the pad and after the endpoint.
 
 ## Performance benchmark

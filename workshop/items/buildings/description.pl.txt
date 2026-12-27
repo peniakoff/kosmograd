@@ -5,8 +5,8 @@ Zbuduj własną rakietę i wystrzel ją. Kosmograd dodaje do Workers & Resources
 Potrzebny jest też drugi element, "Kosmograd: Sputnik - Rakieta". Bez niego fabryka i centrum montażowe nie mają czego budować.
 
 CO ZAWIERA
-- Fabryka rakiet: zamienia stal, aluminium, tworzywa sztuczne, tkaniny, części mechaniczne i elektryczne oraz elektronikę w kadłub rakiety.
-- Centrum montażowe: składa z kadłuba rakietę Zarya-K1.
+- Fabryka rakiet: zamienia stal, aluminium, tworzywa sztuczne, tkaniny, części mechaniczne i elektryczne oraz elektronikę w części rakiety.
+- Centrum montażowe: składa rakietę Zarya-K1 z ośmiu dowiezionych części.
 - Wyrzutnia: rakieta przyjeżdża koleją i staje pionowo na stanowisku.
 - Centrum kierowania lotem: wydaje polecenie startu. Potrzebuje pracowników z wyższym wykształceniem.
 - Pomnik Zarya-K1: zwiększa lojalność w okolicy.
@@ -14,14 +14,14 @@ CO ZAWIERA
 JAK WYSTRZELIĆ RAKIETĘ
 1. Połącz fabrykę z centrum montażowym drogą, a centrum montażowe z wyrzutnią torem.
 2. Połącz fabrykę, centrum montażowe i centrum kierowania lotem z mieszkaniami chodnikiem albo dowoź pracowników autobusem.
-3. Dostarcz materiały do fabryki i dodaj do jej planu produkcji "Zarya-K1 Body". W centrum montażowym dodaj do planu "Zarya-K1".
-4. Kup "Zarya-K1 Body Carrier" w zajezdni pojazdów drogowych. Ustaw dwa przystanki: załadunek w fabryce i wyładunek w centrum montażowym. WAŻNE: na obu przystankach otwórz wybór typu pojazdu (ikona ciężarówki), zaznacz przedmioty z warsztatu i wybierz "Zarya-K1 Body". Ustawienie "dowolny materiał" nie obejmuje części rakiet. Nie zaznaczaj "Czekaj, aż załaduje", bo ciężarówka z kadłubem nie ruszy.
+3. Dostarcz materiały do fabryki i dodaj do jej planu produkcji wszystkie osiem części: "Zarya-K1 Stage 1 Booster B", "V", "G" i "D" (cztery bloki boczne), "Zarya-K1 Stage 2 Core" (blok centralny), "Zarya-K1 Core Engine" (silnik), "Zarya-K1 Payload Capsule" (kapsuła) i "Zarya Satellite" (satelita). Na jedną rakietę potrzeba po jednej sztuce każdej. W centrum montażowym dodaj do planu "Zarya-K1".
+4. Kup ciężarówki "Zarya-K1 Parts Carrier" w zajezdni pojazdów drogowych. Każdej ustaw dwa przystanki: załadunek w fabryce i wyładunek w centrum montażowym. WAŻNE: na obu przystankach otwórz wybór typu pojazdu (ikona ciężarówki), zaznacz przedmioty z warsztatu i wybierz część, którą ta ciężarówka ma wozić. Ustawienie "dowolny materiał" nie obejmuje części rakiet. Nie zaznaczaj "Czekaj, aż załaduje", bo ciężarówka z częścią nie ruszy. Montaż zaczyna się, gdy w centrum montażowym jest wszystkie osiem części.
 5. Wyślij lokomotywę z centrum montażowego na wyrzutnię. Przy centrum montażowym włącz załadunek, zostaw "dowolny materiał" i zaznacz "Czekaj, aż załaduje". Nie zaznaczaj tam "Pociągi", bo lokomotywa odjedzie bez rakiety. Przy wyrzutni włącz tylko wyładunek. Wagony nie są potrzebne. Lokomotywa i rakieta (33 m) muszą się razem zmieścić na torze w centrum montażowym (62 m), więc użyj jednej lokomotywy.
 6. Gdy rakieta stoi na wyrzutni, a w centrum kierowania lotem jest dość dyspozytorów (w testach wystarczało czterech z pięciu, przy dwóch bywało za mało), otwórz je i naciśnij start. Dyspozytorzy muszą mieć wyższe wykształcenie i chodzą do pracy pieszo, więc postaw mieszkania blisko. Gra nadaje każdej rakiecie prawdopodobieństwo awarii, widoczne w jej oknie, więc start może się nie udać.
 7. Jeśli nie masz dodatku Space Program, zapisz grę przed startem i zaraz po nim, w ciągu kilku sekund, wyłącz kamerę śledzącą rakietę (przekreślone oko w prawym górnym rogu). Na wysokości około 4 km gra próbuje pokazać Ziemię i Księżyc z dodatku i może się wyłączyć. Lot trwa dalej bez kamery.
 
 WARTO WIEDZIEĆ
-- Rakieta to duże zlecenie: 250 pracowników potrzebuje kilku dni na każdy etap.
+- Rakieta to duże zlecenie: 250 pracowników potrzebuje kilku dni na części i kilku kolejnych na montaż.
 - To wersja alfa. Modele i tekstury są proste i będą poprawiane.
 - Mod nie zmienia żadnych plików gry.
 

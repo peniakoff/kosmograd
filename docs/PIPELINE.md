@@ -33,7 +33,7 @@ Steam writes `$ITEM_ID`, `$OWNER_ID`, `$ITEM_TYPE` and `$TAGS` when you create a
 
 Buildings and vehicles are two items with flat paths, for example `$OBJECT_BUILDING kosm_launch_pad`. One item cannot hold both kinds.
 
-The rocket script names its body as `{ITEM_ID}/kosm_zarya_k1_body`. The harness replaces `{ITEM_ID}` with the number of the vehicle item while staging.
+The rocket script names each part as `{ITEM_ID}/<part folder>`. The harness replaces `{ITEM_ID}` with the number of the vehicle item while staging.
 
 ## Files the game generates
 

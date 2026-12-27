@@ -16,14 +16,18 @@ These objects ship. Their ini files in `workshop/` and the generator in `tools/b
 
 | Object | Engine type | Role |
 |---|---|---|
-| `kosm_rocket_factory` | `$TYPE_PRODUCTION_LINE` + `$SUBTYPE_ROCKET_PARTS` | Builds the body from seven base game materials |
-| `kosm_assembly_center` | `$TYPE_PRODUCTION_LINE` + `$SUBTYPE_ROCKET_ASSEMBLY` | Turns one body into one rocket |
+| `kosm_rocket_factory` | `$TYPE_PRODUCTION_LINE` + `$SUBTYPE_ROCKET_PARTS` | Builds the rocket parts from seven base game materials |
+| `kosm_assembly_center` | `$TYPE_PRODUCTION_LINE` + `$SUBTYPE_ROCKET_ASSEMBLY` | Turns eight parts into one rocket |
 | `kosm_launch_pad` | `$TYPE_AIRPLANE_PARKING` + `$SUBTYPE_ROCKET_ASSEMBLY` | Raises the rocket on the stand |
 | `kosm_mission_control` | `$TYPE_AIRPLANE_TOWER` + `$SUBTYPE_ROCKET_ASSEMBLY` | Launches it |
 | `kosm_zarya_monument` | `$TYPE_MONUMENT` | Raises loyalty nearby |
-| `kosm_zarya_k1_body` | `$TYPE VEHICLETYPE_ROAD` + `$SPACE_ROCKETPART` | 33 m, 22 t, cargo of the body carrier |
-| `kosm_body_carrier` | `$TYPE VEHICLETYPE_ROAD` + `$RESOURCE_ALLOW_ONLY vehicles` | 17 m truck (small depots refuse longer ones), 22 t capacity; the body hangs over both ends |
-| `kosm_zarya_k1` | `$TYPE VEHICLETYPE_RAIL_VAGON` + `$SPACE_ROCKET` | The rocket; uses the body as its visible part |
+| `kosm_zarya_k1_body` | `$TYPE VEHICLETYPE_ROAD` + `$SPACE_ROCKETPART` | Second stage without its engine, 24 m, 5 t |
+| `kosm_zarya_k1_engine` | same | Engine of the second stage, 2 t |
+| `kosm_zarya_k1_booster_b`, `_v`, `_g`, `_d` | same | First-stage blocks, 19 m, 3 t each |
+| `kosm_zarya_k1_capsule` | same | Payload fairing, 2 t |
+| `kosm_zarya_satellite` | same | The payload, 1 t |
+| `kosm_body_carrier` | `$TYPE VEHICLETYPE_ROAD` + `$RESOURCE_ALLOW_ONLY vehicles` | 17 m truck (small depots refuse longer ones), 5 t capacity; the core hangs over both ends |
+| `kosm_zarya_k1` | `$TYPE VEHICLETYPE_RAIL_VAGON` + `$SPACE_ROCKET` | The rocket; uses the parts as its visible model |
 
 ---
 

@@ -23,9 +23,9 @@ The first plan used an airplane as the rocket and tested it in spikes S1 to S8. 
 
 | Folder | Role |
 |---|---|
-| `kosm_rocket_factory` | Turns base game materials into the rocket body |
-| `kosm_body_carrier` | Truck that takes the body to the assembly center |
-| `kosm_assembly_center` | Assembles Zarya-K1 from the body |
+| `kosm_rocket_factory` | Turns base game materials into the rocket parts |
+| `kosm_body_carrier` | Truck that takes the parts to the assembly center |
+| `kosm_assembly_center` | Assembles Zarya-K1 from eight parts |
 | `kosm_launch_pad` | Raises the rocket |
 | `kosm_mission_control` | Launches it |
 | `kosm_zarya_monument` | Optional monument |

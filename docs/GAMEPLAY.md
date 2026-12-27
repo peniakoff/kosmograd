@@ -5,9 +5,9 @@ The launch only becomes possible when the rocket has physically arrived on the p
 ## Core loop
 
 1. The republic already makes or buys steel, aluminium, plastics, fabric, mechanical and electric components and electronics.
-2. The **Rocket Factory** turns them into the **Zarya-K1 Body**.
-3. The **Body Carrier** truck takes the body to the **Assembly Center** by road. The player picks the body as the cargo type at both stops.
-4. Workers in the Assembly Center turn the body into **Zarya-K1**.
+2. The **Rocket Factory** turns them into the eight parts of Zarya-K1: four **Stage 1 Boosters** (B, V, G, D), the **Stage 2 Core**, the **Core Engine**, the **Payload Capsule** and the **Zarya Satellite**.
+3. **Parts Carrier** trucks take the parts to the **Assembly Center** by road. The player picks the part as the cargo type at both stops.
+4. Workers in the Assembly Center put the eight parts together into **Zarya-K1**. Assembly waits until all of them are there.
 5. A locomotive takes the rocket to the **Launch Pad** by rail.
 6. The player launches it from **Mission Control**.
 
@@ -17,7 +17,7 @@ If materials, staff or transport are missing, the loop stops at that point. Zary
 
 - **Labour.** The game derives material and workdays from the mass of the vehicle, so a heavier rocket costs more.
 - **Educated dispatchers.** Mission Control needs university graduates.
-- **Two kinds of transport.** The body needs a road, the finished rocket needs a track.
+- **Two kinds of transport.** The parts need a road, the finished rocket needs a track.
 - **One pad.** Two rockets cannot stand on it at the same time.
 
 ## What the player is not asked to do
@@ -30,7 +30,7 @@ If materials, staff or transport are missing, the loop stops at that point. Zary
 
 ## Later: extended logistics
 
-Satellite Factory, separate K-1 stages, Vestnik-1 and the dedicated Fuel Refinery are later ideas. Parallel decorative deliveries that do not affect the output do not satisfy the project pillar of real logistics.
+A separate Satellite Factory, Vestnik-1 and the dedicated Fuel Refinery are later ideas. Parallel decorative deliveries that do not affect the output do not satisfy the project pillar of real logistics.
 
 ## Later layers (not in the first release)
 

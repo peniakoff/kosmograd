@@ -1,9 +1,13 @@
 Kosmograd: Sputnik - Rocket (alpha)
 
-The Zarya-K1 rocket, its body and the truck that carries it, for the space industry added by "Kosmograd: Sputnik - Buildings". Subscribe to both items. The buildings item explains how to build and launch the rocket.
+The Zarya-K1 rocket, its parts and the truck that carries them, for the space industry added by "Kosmograd: Sputnik - Buildings". Subscribe to both items. The buildings item explains how to build and launch the rocket.
 
-- Zarya-K1 Body: made in the Rocket Factory, 22 t, 33 m long.
-- Zarya-K1 Body Carrier: heavy truck that takes the body from the factory to the assembly center.
+- Zarya-K1 Stage 1 Booster B, V, G and D: the four blocks of the first stage, 3 t each.
+- Zarya-K1 Stage 2 Core: the second stage, 5 t, 24 m long.
+- Zarya-K1 Core Engine: engine of the second stage, 2 t.
+- Zarya-K1 Payload Capsule: the fairing around the satellite, 2 t.
+- Zarya Satellite: the payload, 1 t.
+- Zarya-K1 Parts Carrier: heavy truck that takes the parts from the factory to the assembly center.
 - Zarya-K1: assembled in the Assembly Center and launched from the Launch Pad.
 
 Works without the Space Program DLC. Does not change any game files.

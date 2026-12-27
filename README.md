@@ -2,7 +2,7 @@
 
 A space-program expansion for **Workers & Resources: Soviet Republic**.
 
-The republic already knows how to mine, smelt, and ship. Kosmograd asks it to put something into the sky. The first chapter, **Sputnik**, is a playable launch loop: build the rocket body, carry it by truck to the assembly center, raise the finished rocket on the pad and launch it from mission control.
+The republic already knows how to mine, smelt, and ship. Kosmograd asks it to put something into the sky. The first chapter, **Sputnik**, is a playable launch loop: build the parts of a rocket, carry them by truck to the assembly center, raise the finished rocket on the pad and launch it from mission control.
 
 The mod uses only our own models and the tokens of the base game. It does not need the Space Program DLC.
 
@@ -32,10 +32,10 @@ This repository is the design source of truth and the Workshop staging catalog. 
 steel, aluminium, plastics, fabric, mechanical and electric components, electronics
         │
         ▼
-Rocket Factory ──── builds "Zarya-K1 Body"
-        │  road, on the Body Carrier truck
+Rocket Factory ──── builds four boosters, the core, its engine, the capsule and the satellite
+        │  road, on Parts Carrier trucks
         ▼
-Assembly Center ─── assembles "Zarya-K1" from the body
+Assembly Center ─── assembles "Zarya-K1" from the eight parts
         │  railway, a locomotive is enough
         ▼
 Launch Pad ──────── the rocket stands upright
@@ -44,7 +44,7 @@ Launch Pad ──────── the rocket stands upright
 Mission Control ─── launches it
 ```
 
-One rocket goes through the whole loop. Fuel, satellites and separate stages are later ideas, see [ROADMAP.md](ROADMAP.md).
+One rocket goes through the whole loop. Fuel and stage separation in flight are later ideas, see [ROADMAP.md](ROADMAP.md).
 
 ## Repository map
 
@@ -92,6 +92,8 @@ The live Steam folder is **not** this repo. Buildings and vehicles are two separ
 All of it is free. There is no custom engine plugin.
 
 ## Current status
+
+The rocket now consists of eight parts instead of one body. This version passes the file checks but has not been run in the game yet. The results below are from the version with one body.
 
 Alpha. The five buildings and the rocket load in game version 1.2.0.9. The factory makes the body, and the whole loop works with a test rocket: body from the factory, truck, hall, locomotive, pad, orbit ([S11](docs/evidence/p0/S11.md)). With the Zarya-K1 models the loop also works on a new map with only the release items, up to a 200 km orbit. The factory-built Zarya-K1 has a failure chance of about 50%, so many launches fail. Without the Space Program DLC the game itself can crash about 4 km into a flight while the camera follows the rocket; switching that camera off right after launch avoids it (S11, items 49 to 51 and 54 to 56). The loop script in [TESTING.md](docs/TESTING.md) has been completed three times (S11, items 44, 54 and 59). Test results are in [docs/evidence/p0/](docs/evidence/p0/README.md). Models and textures are simple and will be replaced in the next version. Nothing has been published on Steam yet.
 
