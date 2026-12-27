@@ -64,6 +64,7 @@ Seen working in Steam build `26953348`, see [evidence S10 and S11](evidence/p0/R
 | `$SPACE_ROCKET`, `$SPACE_ROCKETPART` | Mark a vehicle as a rocket or as a rocket part |
 | `$ROCKET_PART {ITEM_ID}/<part>` + `x y z` | The part that the hall needs and that is drawn on the pad and in flight. Without the item number the game crashes while loading a save |
 | `$PARTICLE_ROCKET_START`, `_FIRE`, `_SMOKE` | Exhaust emitters |
+| `$LONG_TRAINS` | Only for a rail depot. It does nothing for a factory (S11) |
 | `$RAIL_SECONDARY_NOT_RENDER_ELETRIC` | No catenary poles on the building's own tracks |
 
 `$RESOURCE_VISUALIZATION n` counts all storages in file order, starting at 0. A production line needs one for its export storage, otherwise finished vehicles have nowhere to go.
@@ -121,14 +122,16 @@ Coordinates: two points `(x y z)` `(x2 y2 z2)`. **Y is up.** Y = 0 is ground for
 | `$RESOURCE_TRANSPORT_TYPE RESOURCE_TRANSPORT_OPEN` | COPY — vehicle-carrying wagon pattern; verify without World Maps in S2 |
 | `$RESOURCE_ALLOW_ONLY vehicles` | OK (S11) — an open hold that carries whole vehicles, rocket parts included. The schedule must name the vehicle type |
 | `$RESOURCE_CAPACITY n` | OK (tons or passengers) |
-| `$CARGOVEHICLE_MUSTBE_LOADED` | **UNVERIFIED** — absent from the pinned base-game definitions; S1 decides whether it works |
-| `$CARGOVEHICLE_CANBE_LOADED` | OK |
-| `$CARGOVEHICLE_VISUALIZATION min … max …` | OK |
+| `$CARGOVEHICLE_MUSTBE_LOADED` | Not needed for rocket parts and absent from the base-game definitions (S11) |
+| `$CARGOVEHICLE_CANBE_LOADED` | OK, but not needed for rocket parts (S11) |
+| `$CARGOVEHICLE_VISUALIZATION min … max …` | OK — the box on the carrier in which the carried vehicle is drawn |
 | `$TAKEOFF_DISTANCE n` | OK (meters) |
 | `$MOVEMENT_WHEEL_FRONT` / `_BACK` | OK |
 | `$PARTICLE_MOVEMENT type x y z` | OK |
 | `$PURCHASE_EXCLUDE` | OK — on cargo hulls the player should not buy in the shop |
 | `$SOUND_PARAMS path` | COPY from similar vanilla vehicle |
+
+A road depot refuses a vehicle that is longer than its parking bays ("too long for this building"). The mesh sets the length. The small depot refused a 25 m truck and sold a 17 m one; its bays are about 18.5 m long. The carried vehicle does not count.
 
 ## Vehicles — REJECTED
 

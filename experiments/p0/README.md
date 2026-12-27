@@ -93,3 +93,21 @@ python tools/p0_harness.py stage --spike S10 --layout split \
   --wip /.../workshop_wip/<BUILDING_ITEM_ID> \
   --vehicle-wip /.../workshop_wip/<VEHICLE_ITEM_ID>
 ```
+
+## S11: the rocket is assembled from a delivered part
+
+S11 adds the parts plant and the road carrier. The loop to check is: make
+`p0_native_body` in the plant, take it to the hall by truck, assemble the rocket
+from it, take the rocket to the pad by locomotive and launch it.
+
+Two stop settings decide whether the loop runs. The truck needs the exact part
+picked in the vehicle type window at both stops. The locomotive needs "any
+material" and "wait until loaded" at the hall.
+
+Observations are in `docs/evidence/p0/S11.md`. S11 passed.
+
+```bash
+python tools/p0_harness.py stage --spike S11 --layout split \
+  --wip /.../workshop_wip/<BUILDING_ITEM_ID> \
+  --vehicle-wip /.../workshop_wip/<VEHICLE_ITEM_ID>
+```
