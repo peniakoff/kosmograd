@@ -316,7 +316,7 @@ def assembly_center() -> Model:
     return m
 
 
-PAD_X = 3.0  # the rocket stands here; the track runs at x = -11.5
+PAD_X = 0.0  # the game raises the rocket at the building origin; the track runs at x = -11.5
 
 
 def launch_pad() -> Model:
@@ -336,22 +336,23 @@ def launch_pad() -> Model:
     # Ring under the nozzles.
     place = standing(PAD_X, 0.0, 0.0)
     m.lathe([(0.12, 6.2), (1.1, 5.6), (1.1, 4.6), (0.12, 4.3)], 24, place, "scorch")
-    # Four support arms stand between the boosters.
+    # Four support arms. The game turns the rocket on its own, so they stay clear
+    # of the boosters and fins at every angle.
     for dx, dz in ((1, 0), (0, 1), (-1, 0), (0, -1)):
         foot = (PAD_X + dx * 6.0, 0.9, dz * 6.0)
         knee = (PAD_X + dx * 5.4, 6.5, dz * 5.4)
-        grip = (PAD_X + dx * 1.9, 11.2, dz * 1.9)
+        grip = (PAD_X + dx * 4.0, 10.6, dz * 4.0)
         m.beam("steel", foot, knee, 0.7)
         m.beam("steel", knee, grip, 0.5)
         m.beam("steel_red", (PAD_X + dx * 6.0, 5.0, dz * 6.0), (PAD_X + dx * 4.8, 7.8, dz * 4.8), 1.1)
-        m.beam("steel", foot, (PAD_X + dx * 3.6, 9.0, dz * 3.6), 0.3)
+        m.beam("steel", foot, (PAD_X + dx * 4.6, 9.0, dz * 4.6), 0.3)
     m.use("Masts")
     for x, z in ((15.4, -15.4), (15.4, 15.4), (-6.0, -15.4), (-6.0, 15.4)):
         m.box("concrete", (x - 1.3, x + 1.3), (0.06, 0.8), (z - 1.3, z + 1.3), skip=("y-",))
         m.lattice("steel", (x, z), 0.8, 32.0, 0.95, 0.35, 9, 0.22)
         m.beam("steel_red", (x, 32.0, z), (x, 40.0, z), 0.16)
     m.use("Gantry")
-    gx = 13.6
+    gx = 11.6
     m.box("concrete", (gx - 2.6, gx + 2.6), (0.06, 0.8), (-2.6, 2.6), skip=("y-",))
     m.lattice("steel_red", (gx, 0.0), 0.8, 32.0, 2.0, 2.0, 8, 0.32)
     for level in range(1, 9):
