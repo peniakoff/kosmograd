@@ -265,7 +265,11 @@ def assembly_center() -> Model:
     m = Model(TILES)
     m.use("Base")
     slab(m, (-17, 17), (-23, 23))
-    rails(m, 0.0, -23, 23)
+    # The track runs past both gates: locomotive plus 33 m rocket must fit between
+    # the rail connections, and a 17 m locomotive did not fit the bare 46 m hall.
+    slab(m, (-2.6, 2.6), (-30, -23))
+    slab(m, (-2.6, 2.6), (23, 30))
+    rails(m, 0.0, -30, 30)
     m.use("Main")
     w, eave, ridge = 12.4, 16.2, 18.0
     for side in (-1, 1):
