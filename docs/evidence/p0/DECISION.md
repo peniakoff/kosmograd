@@ -4,7 +4,7 @@ Decision: `GO` (single-rocket design)
 
 S1 to S7 tested the older design with separate stages and a cargo airplane. Decision 10 in [DECISIONS.md](../../DECISIONS.md) replaced that design, so those spikes no longer decide anything. The decision now rests on S9 to S11: one rocket is made from a delivered part, carried to the pad and launched into orbit, without the DLC ([S11](S11.md)).
 
-Not covered by this decision, checked separately: the loop with the Zarya-K1 models up to the launch passed (S11, run D) and so did a new map with only the release items (S11, run E). A factory-built Zarya-K1 reached orbit (S11, item 44). The crash seen in flight is a base-game fault that needs the follow camera and no DLC (S11, items 49 to 51); players get a warning with the workaround. Still required before release: the rest of the P1 script in [TESTING.md](../../TESTING.md).
+Not covered by this decision, checked separately: the loop with the Zarya-K1 models up to the launch passed (S11, run D) and so did a new map with only the release items (S11, run E). A factory-built Zarya-K1 reached orbit (S11, item 44). The crash seen in flight is a base-game fault that needs the follow camera and no DLC (S11, items 49 to 51 and 54 to 56); players get a warning with the workaround. Still required before release: the rest of the P1 script in [TESTING.md](../../TESTING.md).
 
 The original criteria are kept for the record:
 
