@@ -71,7 +71,7 @@ Do not record `PARTIAL` as architecture approval. Split an ambiguous result into
 2. Join the assembly center and the launch pad by rail, and the factory, the assembly center and a road depot by road. Connect the buildings and mission control to housing by footpaths.
 3. Deliver the seven materials to the factory. Remove one and check that production stops, then restore it.
 4. Add "Zarya-K1 Body" to the factory plan and "Zarya-K1" to the assembly center plan.
-5. Send a Zarya-K1 Body Carrier from the factory to the assembly center with "Zarya-K1 Body" picked at both stops. Run a locomotive from the assembly center to the pad with "any material" and "wait until loaded".
+5. Send a Zarya-K1 Body Carrier from the factory to the assembly center with "Zarya-K1 Body" picked at both stops and "wait until loaded" off. Run a locomotive from the assembly center to the pad with "any material" and "wait until loaded".
 6. Check that the body is left in the assembly center and that assembly starts.
 7. Check that the finished rocket stands upright on the pad.
 8. Launch from mission control. Check flame, smoke, sound and the satellite count.

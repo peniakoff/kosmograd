@@ -15,7 +15,7 @@ HOW TO LAUNCH A ROCKET
 1. Connect the factory and the assembly center by road. Connect the assembly center and the launch pad by rail.
 2. Connect the factory, the assembly center and mission control to homes with footpaths, or bring workers by bus.
 3. Deliver materials to the factory and add "Zarya-K1 Body" to its production plan. Add "Zarya-K1" to the plan of the assembly center.
-4. Buy the "Zarya-K1 Body Carrier" in a road vehicle depot. Give it two stops: load in the factory, unload in the assembly center. IMPORTANT: at both stops open the vehicle type window (small truck icon), tick workshop items and choose "Zarya-K1 Body". The setting "any material" does not load rocket parts.
+4. Buy the "Zarya-K1 Body Carrier" in a road vehicle depot. Give it two stops: load in the factory, unload in the assembly center. IMPORTANT: at both stops open the vehicle type window (small truck icon), tick workshop items and choose "Zarya-K1 Body". The setting "any material" does not load rocket parts. Leave "wait until loaded" off, because the truck then keeps waiting with the body on board.
 5. Send a locomotive from the assembly center to the launch pad. At the assembly center set "load", keep "any material" and tick "wait until loaded". Do not tick "Trains" there, because the locomotive then leaves without the rocket. At the launch pad set "unload" only. You do not need wagons.
 6. When the rocket stands on the pad and mission control has enough dispatchers (four of five worked in our tests, two were sometimes too few), open mission control and press launch. Dispatchers need higher education and walk to work, so build housing close by. The game gives every rocket a failure chance, shown in the rocket window, so a launch can fail.
 

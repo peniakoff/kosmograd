@@ -121,7 +121,7 @@ Coordinates: two points `(x y z)` `(x2 y2 z2)`. **Y is up.** Y = 0 is ground for
 | `$MOVEMENT_EMPTY_WEIGHT n` | OK (tons) |
 | `$RESOURCE_TRANSPORT_TYPE RESOURCE_TRANSPORT_OPEN` | COPY — vehicle-carrying wagon pattern; verify without World Maps in S2 |
 | `$RESOURCE_ALLOW_ONLY vehicles` | OK (S11) — an open hold that carries whole vehicles, rocket parts included. The schedule must name the vehicle type |
-| `$RESOURCE_CAPACITY n` | OK (tons or passengers). On a carrier of one big part, keep it equal to the mass of the part: "load 100%" with waiting never ends otherwise (S11) |
+| `$RESOURCE_CAPACITY n` | OK (tons or passengers) |
 | `$CARGOVEHICLE_MUSTBE_LOADED` | Not needed for rocket parts and absent from the base-game definitions (S11) |
 | `$CARGOVEHICLE_CANBE_LOADED` | OK, but not needed for rocket parts (S11) |
 | `$CARGOVEHICLE_VISUALIZATION min … max …` | OK — the box on the carrier in which the carried vehicle is drawn |
