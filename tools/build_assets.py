@@ -468,12 +468,14 @@ def solid(m: Model, material: str, near: list[Vec], far: list[Vec]) -> None:
 def launch_pad() -> Model:
     m = Model(TILES)
     m.use("Base")
-    slab(m, (-17, 17), (-17, 17), "pad_concrete")
+    m.box("pad_concrete", (-13.6, 17), (-0.6, 0.06), (-17, 17), skip=("y-", "x-"))
+    # Low platform beyond the track: uneven ground would show through a flat slab here.
+    m.box("pad_concrete", (-17, -13.6), (-0.6, 0.45), (-17, 17), skip=("y-",))
     rails(m, -11.5, -17, 17)
     # Flame channel: open toward +Z, with a ramp that turns the exhaust.
     m.box("burnt", (-5.7, 5.7), (0.06, 0.12), (-5.7, 16.9), skip=("y-",))
     m.poly("burnt", [(-5.7, 0.95, -5.7), (-5.7, 0.13, 3.0), (5.7, 0.13, 3.0), (5.7, 0.95, -5.7)])
-    m.box("hazard", (-8.9, -8.6), (0.06, 0.1), (-16.5, 16.5), skip=("y-",))
+    m.box("hazard", (-8.9, -8.6), (0.06, 0.1), (-16.5, 16.5), skip=("y-", "z-", "z+"))
     m.box("hazard", (8.6, 16.6), (0.06, 0.1), (-3.6, -3.3), skip=("y-",))
     m.box("hazard", (8.6, 16.6), (0.06, 0.1), (3.3, 3.6), skip=("y-",))
 
