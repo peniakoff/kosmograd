@@ -63,9 +63,11 @@ Seen working in Steam build `26953348`, see [evidence S10 and S11](evidence/p0/R
 | `$SUBTYPE_ROCKET_ASSEMBLY` | With `$TYPE_PRODUCTION_LINE`: assembly hall. With `$TYPE_AIRPLANE_PARKING`: launch pad. With `$TYPE_AIRPLANE_TOWER`: launch control |
 | `$SPACE_ROCKET`, `$SPACE_ROCKETPART` | Mark a vehicle as a rocket or as a rocket part |
 | `$ROCKET_PART {ITEM_ID}/<part>` + `x y z` | The part that the hall needs and that is drawn on the pad and in flight. Without the item number the game crashes while loading a save |
-| `$PARTICLE_ROCKET_START`, `_FIRE`, `_SMOKE` | Exhaust emitters |
+| `$PARTICLE_ROCKET_START`, `_FIRE`, `_SMOKE` | Exhaust emitters. They belong in the visible part (`$SPACE_ROCKETPART`); in the assembled rocket they do nothing (S11) |
 | `$LONG_TRAINS` | Only for a rail depot. It does nothing for a factory (S11) |
 | `$RAIL_SECONDARY_NOT_RENDER_ELETRIC` | No catenary poles on the building's own tracks |
+
+The game stands the rocket at the origin of the pad building, not at the station line, and turns it independently of the building. Keep the stand at the origin and clear at every angle. The game rereads a vehicle's `script.ini` on every save load, so offsets can be tuned without a restart.
 
 `$RESOURCE_VISUALIZATION n` counts all storages in file order, starting at 0. A production line needs one for its export storage, otherwise finished vehicles have nowhere to go.
 

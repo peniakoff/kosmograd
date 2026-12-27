@@ -45,4 +45,4 @@ Crewed flight uses **passengers**, not a new "crew" resource. Training center is
 
 ## Failure
 
-The game gives every rocket a failure chance, shown as "Expected failure" in the rocket window (51% for the test rocket). A launch can therefore fail. The game lowers the chance with a rocket testing facility, which the alpha does not have. The mod adds no other random events.
+The game gives every rocket a failure chance, shown as "Expected failure" in the rocket window (51% for the test rocket, 47% for the first Zarya-K1). A launch can therefore fail. The game lowers the chance with a rocket testing facility, which the alpha does not have. The mod adds no other random events.
