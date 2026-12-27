@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile tools
-        run: python -m py_compile tools/validate_workshop.py tools/p0_harness.py tools/obj_to_nmf.py tools/meshkit.py tools/build_assets.py experiments/p0/build_meshes.py
+        run: python -m py_compile tools/validate_workshop.py tools/p0_harness.py tools/obj_to_nmf.py tools/meshkit.py tools/build_assets.py tools/textures.py experiments/p0/build_meshes.py
       - name: Run unit tests
         run: python -m unittest discover -s tests
       - name: Check draft syntax

@@ -64,9 +64,12 @@ class ReleaseAssetTests(unittest.TestCase):
                 target = build_assets.WORKSHOP / relative
                 used = model.write_nmf(Path(folder) / mesh)
                 self.assertEqual(len((Path(folder) / mesh).read_bytes()), len((target / mesh).read_bytes()))
-                self.assertEqual(
-                    (target / "material.mtl").read_text(encoding="utf-8"), build_assets.material_file(used)
-                )
+                for file, content in build_assets.material_files(relative, used).items():
+                    text = (target / file).read_text(encoding="utf-8")
+                    self.assertEqual(text, content)
+                    for line in text.splitlines():
+                        if line.startswith("$TEXTURE_MTL"):
+                            self.assertTrue((target / line.split()[-1]).is_file(), line)
 
     def test_construction_nodes_exist_in_the_mesh(self) -> None:
         for relative, (_, builder, _) in build_assets.ASSETS.items():

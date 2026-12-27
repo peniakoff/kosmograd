@@ -54,6 +54,13 @@ class Model:
         if two_sided:
             self.poly(material, points[::-1])
 
+    def quad(self, material: str, points: list[Vec]) -> None:
+        """Four corners that show the whole texture once, starting at its bottom left."""
+        normal = nmf._unit(nmf._cross(nmf._sub(points[1], points[0]), nmf._sub(points[2], points[0])))
+        corners = [(p, normal, uv) for p, uv in zip(points, ((0, 1), (1, 1), (1, 0), (0, 0)))]
+        self.tri(material, corners[:3])
+        self.tri(material, [corners[0], corners[2], corners[3]])
+
     def box(
         self,
         material: str,

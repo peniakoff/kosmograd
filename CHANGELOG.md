@@ -11,6 +11,8 @@ Format: keep a human-readable list. Breaking save changes go in **bold** at the 
 - Split the mod into two Workshop items, buildings and vehicles, with Polish and English descriptions.
 - Lengthened the Assembly Center track to 60 m, so that locomotives longer than 13 m can take the rocket.
 - Tested the rocket mechanism in game version 1.2.0.9 (reports S9 to S11), including a new map with only the release items, where a factory-built Zarya-K1 reached a 200 km orbit.
+- Rebuilt the launch pad and Zarya-K1 with detailed models, relief maps and lights at night.
+- Fixed the pad tanks and small wheels, which were inside out.
 - Fixed a clean install listing every object twice.
 - Found the cause of a crash in flight: a base-game fault without the Space Program DLC. The item description now gives the workaround.
 - Completed the loop test script three times and removed the release blocker file. The items stay private.
