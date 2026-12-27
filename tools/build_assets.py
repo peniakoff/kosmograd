@@ -128,24 +128,28 @@ def wheel(m: Model, x: float, y: float, z: float, radius: float, width: float) -
 
 
 def body_carrier() -> Model:
-    """Low heavy truck for the rocket body. The front is +Z, the body lies above the cab."""
+    """Low heavy truck for the rocket body. The front is +Z, the body lies above the cab.
+
+    The smallest base game depot takes vehicles up to about 17 m, so the body
+    hangs over both ends. script.ini draws it 2 m forward of the truck.
+    """
     m = Model(TILES)
     m.use("Chassis")
-    m.box("steel", (-1.5, 1.5), (0.95, DECK), (-12.0, 9.0))
+    m.box("steel", (-1.5, 1.5), (0.95, DECK), (-8.4, 4.6))
     for x in (-1.0, 1.0):
-        m.box("dark", (x - 0.2, x + 0.2), (0.6, 0.95), (-12.0, 12.6))
-    m.box("hazard", (-1.55, 1.55), (0.85, 1.35), (-12.15, -12.0))
+        m.box("dark", (x - 0.2, x + 0.2), (0.6, 0.95), (-8.4, 8.0))
+    m.box("hazard", (-1.55, 1.55), (0.85, 1.35), (-8.5, -8.4))
     # Saddles end just inside the hull above them.
-    for z, half, top in ((-11.0, 2.2, 1.85), (-5.5, 1.9, 2.25), (6.0, 0.9, 3.45)):
+    for z, half, top in ((-7.6, 2.1, 1.95), (-2.0, 1.8, 2.35), (2.2, 0.9, 3.45)):
         m.box("steel_red", (-half, half), (DECK, top), (z - 0.25, z + 0.25))
     m.use("Cab")
-    m.box("steel_red", (-1.45, 1.45), (0.7, 1.9), (9.6, 12.8))
-    m.box("glass", (-1.35, 1.35), (1.9, 2.75), (10.4, 12.7))
-    m.box("steel_red", (-1.4, 1.4), (2.75, 2.9), (10.3, 12.75))
-    m.box("dark", (-1.4, 1.4), (1.9, 2.6), (9.6, 10.2))
-    m.box("hazard", (-1.45, 1.45), (0.55, 0.95), (12.8, 12.95))
+    m.box("steel_red", (-1.45, 1.45), (0.7, 1.9), (5.0, 8.2))
+    m.box("glass", (-1.35, 1.35), (1.9, 2.75), (5.8, 8.1))
+    m.box("steel_red", (-1.4, 1.4), (2.75, 2.9), (5.7, 8.15))
+    m.box("dark", (-1.4, 1.4), (1.9, 2.6), (5.0, 5.6))
+    m.box("hazard", (-1.45, 1.45), (0.55, 0.95), (8.2, 8.35))
     m.use("Wheels")
-    for z in (-10.8, -9.3, -7.8, -6.3, 0.0, 1.5, 7.9, 11.6):
+    for z in (-7.6, -6.3, -5.0, -3.7, 0.6, 1.9, 3.9, 7.0):
         for x in (-1.25, 1.25):
             wheel(m, x, 0.5, z, 0.5, 0.45)
     return m

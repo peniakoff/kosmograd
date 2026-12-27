@@ -22,7 +22,7 @@ These objects ship. Their ini files in `workshop/` and the generator in `tools/b
 | `kosm_mission_control` | `$TYPE_AIRPLANE_TOWER` + `$SUBTYPE_ROCKET_ASSEMBLY` | Launches it |
 | `kosm_zarya_monument` | `$TYPE_MONUMENT` | Raises loyalty nearby |
 | `kosm_zarya_k1_body` | `$TYPE VEHICLETYPE_ROAD` + `$SPACE_ROCKETPART` | 33 m, 22 t, cargo of the body carrier |
-| `kosm_body_carrier` | `$TYPE VEHICLETYPE_ROAD` + `$RESOURCE_ALLOW_ONLY vehicles` | 25 m truck, 22 t capacity, bought in a road depot |
+| `kosm_body_carrier` | `$TYPE VEHICLETYPE_ROAD` + `$RESOURCE_ALLOW_ONLY vehicles` | 17 m truck (small depots refuse longer ones), 22 t capacity; the body hangs over both ends |
 | `kosm_zarya_k1` | `$TYPE VEHICLETYPE_RAIL_VAGON` + `$SPACE_ROCKET` | The rocket; uses the body as its visible part |
 
 ---
