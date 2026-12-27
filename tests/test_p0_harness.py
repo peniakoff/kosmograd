@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -150,6 +151,22 @@ class P0HarnessTests(unittest.TestCase):
         self.assertFalse((wip / "vehicles" / "rocket" / "stale.txt").exists())
         self.assertTrue((wip / "unmanaged.txt").is_file())
         self.assertIn("overlaid", (wip / "vehicles" / "rocket" / "script.ini").read_text())
+
+    def test_clean_install_over_an_old_config_lists_each_object_once(self) -> None:
+        wip = self._wip()
+        with (wip / "workshopconfig.ini").open("a", encoding="utf-8") as handle:
+            handle.write('$ITEM_NAME "x"\n$END\n')
+        self._stage(wip)
+        self._stage(wip)
+        # The user deletes the installed folders and the state file, not the config.
+        shutil.rmtree(wip / "buildings")
+        shutil.rmtree(wip / "vehicles")
+        (wip / p0_harness.MANAGED_FILE).unlink()
+        self._stage(wip)
+        config = (wip / "workshopconfig.ini").read_text(encoding="utf-8")
+        self.assertEqual(config.count("$OBJECT_BUILDING buildings/shed"), 1)
+        self.assertEqual(config.count("$OBJECT_VEHICLE vehicles/rocket"), 1)
+        self.assertNotIn("\n\n\n", config)
 
     def test_stage_fills_in_the_item_id_placeholder(self) -> None:
         overlay = self.root / "overlays" / "rocket" / "script.ini"

@@ -175,7 +175,9 @@ def _remove_managed(wip: Path, state: dict[str, Any]) -> None:
 def _rewrite_config(wip: Path, old_lines: Iterable[str], new_lines: list[str]) -> None:
     config = wip / "workshopconfig.ini"
     original = config.read_text(encoding="utf-8")
-    old = {line.strip() for line in old_lines}
+    # Lines about to be written count as old too: without the state file (a clean
+    # install) they would be listed twice and the game would show duplicates.
+    old = {line.strip() for line in [*old_lines, *new_lines]}
     kept = [
         line
         for line in original.splitlines()
@@ -189,7 +191,10 @@ def _rewrite_config(wip: Path, old_lines: Iterable[str], new_lines: list[str]) -
             (i for i, line in enumerate(kept) if line.split()[:1] in (["$ITEM_NAME"], ["$END"])),
             len(kept),
         )
-        kept[position:position] = [*new_lines, ""] if position < len(kept) else new_lines
+        head, tail = kept[:position], kept[position:]
+        while head and not head[-1].strip():
+            head.pop()
+        kept = [*head, "", *new_lines, "", *tail] if tail else [*head, *new_lines]
     content = "\n".join(kept)
     config.write_text(content + "\n", encoding="utf-8")
 
