@@ -25,6 +25,25 @@ class MeshKitTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             model.box("gold", (0, 1), (0, 1), (0, 1))
 
+    def test_mirrored_lathe_is_rejected(self) -> None:
+        """A mirrored placement turns the solid inside out: the game then shows its far wall."""
+        model = meshkit.Model({"steel": 1.0})
+        model.use("Main")
+        profile = [(0.0, 0.0), (0.0, 1.0), (2.0, 1.0), (2.0, 0.0)]
+        with self.assertRaises(ValueError):
+            model.lathe(profile, 8, lambda a, b, h: (h, a, b), "steel")
+
+    def test_lying_lathe_faces_point_outward(self) -> None:
+        model = meshkit.Model({"steel": 1.0})
+        model.use("Main")
+        profile = [(-1.0, 0.0), (-1.0, 1.0), (1.0, 1.0), (1.0, 0.0)]
+        model.lathe(profile, 8, build_assets.along_x(0.0, 0.0, 0.0), "steel")
+        for corners in model.nodes["Main"]["steel"]:
+            a, b, c = (corner[0] for corner in corners)
+            u, v = ([q[k] - a[k] for k in range(3)] for q in (b, c))
+            face = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+            self.assertGreater(sum(n * p for n, p in zip(face, a)), 0)
+
     def test_nmf_lists_only_used_materials(self) -> None:
         model = meshkit.Model({"steel": 1.0, "glass": 1.0})
         model.use("Main")

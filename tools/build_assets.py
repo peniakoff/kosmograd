@@ -72,6 +72,11 @@ def lying(y: float, z: float) -> Place:
     return lambda a, b, h: (a, y - b, z + h)
 
 
+def along_x(x: float, y: float, z: float) -> Place:
+    """Axis along +X. Swapping two axes alone would mirror the solid, hence the minus."""
+    return lambda a, b, h: (x + h, y + a, z - b)
+
+
 def rocket(m: Model, place: Place, *, core: int, booster: int, nozzle: int) -> None:
     def core_paint(h: float) -> str:
         return "red" if 20.5 <= h <= 21.7 else "hull"
@@ -117,14 +122,14 @@ def cradle(m: Model) -> None:
         m.box("dark", (-1.1, 1.1), (0.55, 1.0), (centre - 1.9, centre + 1.9))
         for axle in (-1.15, 1.15):
             for x in (-0.78, 0.78):
-                wheel = lambda a, b, h, x=x, z=centre + axle: (x - 0.07 + h, 0.65 + a, z + b)  # noqa: E731
-                m.lathe([(0.0, 0.0), (0.0, 0.45), (0.14, 0.45), (0.14, 0.0)], 10, wheel, "dark")
+                m.lathe([(0.0, 0.0), (0.0, 0.45), (0.14, 0.45), (0.14, 0.0)], 10,
+                        along_x(x - 0.07, 0.65, centre + axle), "dark")
 
 
 def wheel(m: Model, x: float, y: float, z: float, radius: float, width: float) -> None:
     """Closed wheel with its axle along X, centred on the given point."""
     m.lathe([(0.0, 0.0), (0.0, radius), (width, radius), (width, 0.0)], 12,
-            lambda a, b, h: (x - width / 2 + h, y + a, z + b), "dark")
+            along_x(x - width / 2, y, z), "dark")
 
 
 def body_carrier() -> Model:
@@ -368,8 +373,8 @@ def launch_pad() -> Model:
         m.box("steel", (gx - 4.3, gx - 2.0), (y + 1.2, y + 1.3), (1.2, 1.3))
     m.use("Services")
     for z in (-12.0, -9.0):
-        tank = lambda a, b, h, z=z: (6.6 + h, 1.5 + a, z + b)  # noqa: E731
-        m.lathe([(0.0, 0.0), (0.15, 0.9), (0.5, 1.2), (5.5, 1.2), (5.85, 0.9), (6.0, 0.0)], 14, tank, "hull")
+        m.lathe([(0.0, 0.0), (0.15, 0.9), (0.5, 1.2), (5.5, 1.2), (5.85, 0.9), (6.0, 0.0)], 14,
+                along_x(6.6, 1.5, z), "hull")
         for x in (7.6, 11.6):
             m.box("concrete", (x - 0.25, x + 0.25), (0.06, 0.7), (z - 0.9, z + 0.9), skip=("y-",))
     m.box("concrete", (12.4, 16.6), (0.06, 3.4), (7.0, 12.0), skip=("y-",), sides={"y+": "roof"})

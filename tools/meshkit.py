@@ -128,37 +128,67 @@ class Model:
         segments: int,
         place: Callable[[float, float, float], Vec],
         material: str | Callable[[float], str],
+        *,
+        skin: tuple[float, float] | None = None,
+        smooth: bool = False,
     ) -> None:
         """Surface of revolution.
 
         ``profile`` lists (height, radius) upward. ``place(a, b, h)`` maps local
         coordinates to the model and must keep the orientation (determinant +1
         for local axes a, h, b being X, Y, Z). ``material`` may depend on height.
+        ``skin`` wraps the texture once around: its bottom edge lies at the first
+        height and its top edge at the second. ``smooth`` hides shallow edges
+        between bands.
         """
+        origin = place(0, 0, 0)
+        axes = [nmf._sub(place(*axis), origin) for axis in ((1, 0, 0), (0, 0, 1), (0, 1, 0))]
+        if nmf._dot(axes[0], nmf._cross(axes[1], axes[2])) <= 0:
+            raise ValueError("place() mirrors the solid, so its faces would point inward")
         turn = 2 * math.pi / segments
-        for (h0, r0), (h1, r1) in zip(profile, profile[1:]):
+        slants = [math.atan2(r0 - r1, h1 - h0) for (h0, r0), (h1, r1) in zip(profile, profile[1:])]
+
+        def slant(band: int, neighbour: int) -> float:
+            if smooth and 0 <= neighbour < len(slants) and abs(slants[band] - slants[neighbour]) < 0.6:
+                return (slants[band] + slants[neighbour]) / 2
+            return slants[band]
+
+        for band, ((h0, r0), (h1, r1)) in enumerate(zip(profile, profile[1:])):
             name = material if isinstance(material, str) else material((h0 + h1) / 2)
             size = self.tiles[name]
-            slope = math.hypot(h1 - h0, r1 - r0)
-            nr, nh = (h1 - h0) / slope, (r0 - r1) / slope
             radius = max(r0, r1)
             repeat = max(1, round(2 * math.pi * radius / size))
 
-            def corner(i: int, h: float, r: float) -> tuple[Vec, Vec, Vec]:
+            def corner(i: int, h: float, r: float, lean: float) -> tuple[Vec, Vec, Vec]:
                 # Local a = cos, b = -sin turns counter-clockwise seen from +h.
                 c, s = math.cos(i * turn), -math.sin(i * turn)
-                origin, tip = place(0, 0, 0), place(c * nr, s * nr, nh)
-                normal = nmf._unit(nmf._sub(tip, origin))
+                nr, nh = math.cos(lean), math.sin(lean)
+                normal = nmf._unit(nmf._sub(place(c * nr, s * nr, nh), origin))
+                if skin:
+                    return (place(c * r, s * r, h), normal, (i / segments, (skin[1] - h) / (skin[1] - skin[0])))
                 along = h / size if abs(h1 - h0) > 1e-6 else r / size
                 return (place(c * r, s * r, h), normal, (i / segments * repeat, -along))
 
+            low, high = slant(band, band - 1), slant(band, band + 1)
             for i in range(segments):
-                a, b = corner(i, h0, r0), corner(i + 1, h0, r0)
-                c, d = corner(i + 1, h1, r1), corner(i, h1, r1)
+                a, b = corner(i, h0, r0, low), corner(i + 1, h0, r0, low)
+                c, d = corner(i + 1, h1, r1, high), corner(i, h1, r1, high)
                 if r0 > 1e-6:
                     self.tri(name, [a, b, c])
                 if r1 > 1e-6:
                     self.tri(name, [a, c, d])
+
+    def pipe(self, material: str, points: list[Vec], radius: float, segments: int = 6) -> None:
+        """Round pipe along a polyline, open at both ends."""
+        for a, b in zip(points, points[1:]):
+            axis = nmf._unit(nmf._sub(b, a))
+            helper = (0.0, 1.0, 0.0) if abs(axis[1]) < 0.9 else (1.0, 0.0, 0.0)
+            u = nmf._unit(nmf._cross(helper, axis))
+            v = nmf._cross(u, axis)
+            length = math.dist(a, b)
+            self.lathe([(0.0, radius), (length, radius)], segments,
+                       lambda p, q, h, a=a, u=u, v=v, axis=axis: tuple(
+                           a[k] + p * u[k] + q * v[k] + h * axis[k] for k in range(3)), material)
 
     def triangles(self) -> int:
         return sum(len(t) for mats in self.nodes.values() for t in mats.values())
